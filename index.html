@@ -1,1161 +1,608 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>linki | phone-free wristbands</title>
-<meta name="description" content="Phone-free wristbands for Deaf and hard-of-hearing children and their parents. V1 prototype. Not for sale yet.">
-<meta property="og:title" content="linki | phone-free wristbands">
-<meta property="og:description" content="Phone-free wristbands for Deaf and hard-of-hearing children and their parents. V1 prototype. Not for sale yet.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>linki phone-free wristbands</title>
+<meta name="description" content="A tap on the shoulder, from across the garden. linki is a pair of phone-free wristbands for Deaf and hard-of-hearing children and their parents. V1 prototype, not for sale yet.">
+<meta property="og:title" content="linki: a tap on the shoulder, from across the garden">
+<meta property="og:description" content="Phone-free wristbands for Deaf and hard-of-hearing children and their parents. V1 prototype, not for sale yet.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#5B47E8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235B47E8'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='white'%3El%3C/text%3E%3C/svg%3E">
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta property="og:url" content="https://kane1123.github.io/linkibands.github.io/">
+<meta property="og:image" content="https://kane1123.github.io/linkibands.github.io/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Being heard starts with being seen. A parent and child look at the moon.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kane1123.github.io/linkibands.github.io/">
+<meta name="theme-color" content="#CDBBFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23231942'/%3E%3Cpath d='M18 34Q32 6 46 34' fill='none' stroke='%23CDBBFF' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='40' r='8' fill='%23FFD84D'/%3E%3Ccircle cx='46' cy='40' r='8' fill='%23FF5A45'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Gabarito;src:url(fonts/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url(fonts/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--ink:#231942;--lilac:#CDBBFF;--peach:#FFD0B5;--violet:#5B47E8;--sun:#FFD84D;--coral:#FF5A45;--mist:#F1ECFF;
+--ping:#2F6BFF;--action:#C98300;--urgent:#E2501F;--ok:#12915E;--sos:#D81B55;--band:#A99BFF;--gut:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:400 18px/1.55 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,.mark,.say{font-family:Gabarito,"Trebuchet MS",sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5.2vw,68px)}h3{font-size:24px;letter-spacing:-.01em;line-height:1.15}
+p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit;text-underline-offset:.18em}
+.band{padding:clamp(72px,10vw,136px) var(--gut)}.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border:2px solid var(--ink);border-radius:99px;background:var(--ink);color:#fff;font:700 17px/1.2 Gabarito,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--violet);border-color:var(--violet)}.btn.line{background:none;color:inherit;border-color:currentColor}.btn.line:hover{background:rgba(35,25,66,.1)}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:var(--ink)}.btn.sun:hover{background:#fff;border-color:#fff}
+:focus-visible{outline:4px solid var(--violet);outline-offset:4px;border-radius:8px}.dark :focus-visible{outline-color:var(--sun)}
+main{position:relative}.in{position:relative;z-index:2}.trail{position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}#send.hit{animation:land .5s ease-out}@keyframes land{40%{transform:scale(1.045);background:var(--violet)}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="shell" d="M-12-27.6Q0-28.1 12-27.6Q21.5-27 21.8-17Q23.1 0 21.8 17Q21.5 27 12 27.6Q0 28.1-12 27.6Q-21.5 27-21.8 17Q-23.1 0-21.8-17Q-21.5-27-12-27.6Z"/>
+    <symbol id="parentBody" viewBox="-32 -58 64 116" overflow="visible">
+      <path d="M-10-58H10V-24H-10ZM-10 24H10V58H-10Z" fill="#383350"/><path d="M4-58H10V-24H4ZM4 24H10V58H4Z" fill="#2B2641"/>
+      <g fill="#1B1730"><rect x="-3.500" y="35" width="7" height="2.200" rx="1.100"/><rect x="-3.500" y="42" width="7" height="2.200" rx="1.100"/><rect x="-3.500" y="49" width="7" height="2.200" rx="1.100"/></g>
+      <use href="#shell" fill="#1E1A33"/><use href="#shell" fill="#4A4463" transform="translate(-.5 -.7) scale(.965)"/><use href="#shell" fill="#3A3553" transform="scale(.9)"/>
+    </symbol>
+    <symbol id="childBody" viewBox="-32 -58 64 116" overflow="visible">
+      <path d="M-10-58H10V-24H-10ZM-10 24H10V58H-10Z" fill="var(--band)"/><path d="M-10-58H10V-24H-10ZM-10 24H10V58H-10Z" fill="#231942" opacity=".2"/>
+      <path d="M-7.500-58V-26M7.500-58V-26M-7.500 26V58M7.500 26V58" stroke="#fff" stroke-width=".7" stroke-dasharray="2 1.600" opacity=".6"/>
+      <rect x="20.500" y="-15" width="5" height="13.500" rx="2.200" fill="var(--coral)"/>
+      <use href="#shell" fill="var(--band)"/><use href="#shell" fill="#231942" opacity=".28"/><use href="#shell" fill="var(--band)" transform="translate(-.5 -.7) scale(.965)"/><use href="#shell" fill="#fff" opacity=".2" transform="scale(.9)"/>
+      <circle r="17.400" fill="#231942" opacity=".35"/><circle r="16.700" fill="#07050F"/>
+    </symbol>
+  </defs>
+</svg>
+
 <style>
-  @property --glow{ syntax:'<color>'; inherits:true; initial-value:#7C6BFF; }
-  :root{
-    --bg:#F5F6FC; --bg2:#ECEEF9; --surface:#FFFFFF; --sunk:#E9ECF8;
-    --ink:#0E1030; --ink2:#434978; --ink3:#596092; --line:#D9DDF1;
-    --a:#5B47E8; --a-fg:#FFFFFF; --a-soft:#E7E3FF;
-    --s-ping:#2F6BFF; --s-action:#C98300; --s-urgent:#E2501F; --s-ok:#12915E; --s-sos:#D81B55;
-    --ring:var(--s-ping); --warn:var(--s-action); --ok:var(--s-ok); --crit:var(--s-sos);
-    --chip-ok-bg:#D4F3E4; --chip-next-bg:#DCE6FF; --chip-plan-bg:#E6E8F4;
-    --glow-page:rgba(91,71,232,.16);
-    --band:#A99BFF;
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --bg:#07080F; --bg2:#0C0E1B; --surface:#12152A; --sunk:#191D38;
-      --ink:#F2F4FF; --ink2:#B5BBDD; --ink3:#8F97C2; --line:#262B50;
-      --a:#9C8CFF; --a-fg:#0A0B14; --a-soft:#241F52;
-      --s-ping:#5B9BFF; --s-action:#FFC247; --s-urgent:#FF6A3D; --s-ok:#38D996; --s-sos:#FF4F7E;
-      --chip-ok-bg:#0F3A2B; --chip-next-bg:#1B2F66; --chip-plan-bg:#232950;
-      --glow-page:rgba(124,107,255,.22);
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"]{
-    --bg:#07080F; --bg2:#0C0E1B; --surface:#12152A; --sunk:#191D38;
-    --ink:#F2F4FF; --ink2:#B5BBDD; --ink3:#8F97C2; --line:#262B50;
-    --a:#9C8CFF; --a-fg:#0A0B14; --a-soft:#241F52;
-    --s-ping:#5B9BFF; --s-action:#FFC247; --s-urgent:#FF6A3D; --s-ok:#38D996; --s-sos:#FF4F7E;
-    --chip-ok-bg:#0F3A2B; --chip-next-bg:#1B2F66; --chip-plan-bg:#232950;
-    --glow-page:rgba(124,107,255,.22);
-    color-scheme: dark;
-  }
+.note{background:var(--ink);color:#fff;text-align:center;font-size:15px;padding:8px 16px}
+header{position:sticky;top:0;z-index:20;background:var(--hb,var(--lilac));transition:background .3s,color .3s;display:flex;align-items:center;gap:clamp(12px,2.4vw,32px);padding:10px var(--gut)}
+.mark{font-size:36px;text-decoration:none;letter-spacing:-.01em;white-space:nowrap;padding-top:6px;line-height:1}
+.mark b{position:relative;display:inline-block;font-weight:inherit}.mark b i{position:absolute;width:.24em;height:.24em;margin:-.12em 0 0 -.12em;border-radius:50%;background:var(--coral);left:9%;top:.21em;opacity:0}.mark.hop b i{animation:hop .62s linear}@keyframes hop{0%{left:9%;top:.21em;opacity:1}25%{left:29.5%;top:-.055em}50%{left:50%;top:-.143em}75%{left:70.5%;top:-.055em}100%{left:91%;top:.21em;opacity:1}}
+.mark b svg{position:absolute;left:0;top:-.17em;width:100%;height:.5em;overflow:visible}
+header nav{display:flex;gap:clamp(14px,2vw,28px);margin-left:auto}header nav a{text-decoration:none;font-weight:600;font-size:17px;padding:10px 0}header nav a:hover{text-decoration:underline}
+header .btn{min-height:46px;padding:8px 18px;font-size:16px;white-space:nowrap}header .acts{display:flex;gap:8px}
+header.nite{color:#fff}header.nite .btn:not(.line){background:var(--sun);border-color:var(--sun);color:var(--ink)}
+@media(max-width:940px){header nav{display:none}header .acts{margin-left:auto}}
+@media(max-width:420px){.mark{font-size:30px}header .btn{padding:8px 13px;font-size:15px}}
 
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth; scroll-padding-top:100px}
-  html[data-calm="1"]{scroll-behavior:auto}
-  body{
-    margin:0; color:var(--ink);
-    background:radial-gradient(900px 520px at 88% -6%, var(--glow-page), transparent 70%) no-repeat, var(--bg);
-    font-family:'Atkinson Hyperlegible','Noto Sans Devanagari',system-ui,sans-serif;
-    font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
-    padding-inline:20px; padding-block:0 56px;
-  }
-  h1,h2,h3{font-family:'Bricolage Grotesque','Noto Sans Devanagari',system-ui,sans-serif; font-weight:700; margin:0; letter-spacing:-0.03em; text-wrap:balance; line-height:1.05}
-  p{margin:0}
-  :focus-visible{outline:3px solid var(--s-ping); outline-offset:3px; border-radius:8px}
-  .wrap{max-width:1180px; margin-inline:auto}
-  [data-calm="1"] *, [data-calm="1"] *::before, [data-calm="1"] *::after{animation:none !important; transition:none !important}
+.garden{position:relative}.moving .garden{height:480vh;height:480svh}
+.hero{position:relative;overflow:hidden;height:max(620px,calc(100vh - 104px));height:max(620px,calc(100svh - 104px));background:linear-gradient(var(--lilac) 12%,var(--peach) 74%);--n:0}
+.moving .hero{position:sticky;top:66px;height:calc(100vh - 66px);height:calc(100svh - 66px)}
+.lay{position:absolute;inset:0}.dusk{background:linear-gradient(#4B3AA6 8%,#A163B8 48%,#FF9C86 76%);opacity:0}.night{background:linear-gradient(#150E2E 10%,#33256E 78%);opacity:0}
+.stars{opacity:0;width:100%;height:70%}
+.hero>svg.land{position:absolute;inset:auto 0 0;width:100%;height:58%}
 
-  /* ---------- floating header ---------- */
-  .top{position:sticky; top:12px; z-index:30; margin-top:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:8px 8px 8px 24px; border-radius:999px; border:1px solid var(--line); background:color-mix(in srgb, var(--surface) 80%, transparent); -webkit-backdrop-filter:blur(16px) saturate(1.3); backdrop-filter:blur(16px) saturate(1.3)}
-  .mark{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.7rem; letter-spacing:-0.05em; color:var(--ink); text-decoration:none; line-height:1; margin-right:auto}
-  .seg{display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden}
-  .seg button{font:inherit; font-size:.9rem; border:0; background:transparent; color:var(--ink2); padding:6px 14px; cursor:pointer; min-height:38px}
-  .seg button[aria-pressed="true"]{background:var(--ink); color:var(--bg)}
-  .tog{font:inherit; font-size:.9rem; border:1px solid var(--line); background:transparent; color:var(--ink2); border-radius:999px; padding:6px 14px; min-height:38px; cursor:pointer}
-  .tog[aria-pressed="true"]{border-color:var(--a); color:var(--ink); background:var(--a-soft)}
-  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; font:inherit; font-weight:700; text-decoration:none; border:1.5px solid var(--a); background:var(--a); color:var(--a-fg); border-radius:999px; padding:13px 26px; min-height:50px; cursor:pointer; box-shadow:0 10px 30px -12px var(--a)}
-  .btn.ghost{background:transparent; color:var(--ink); border-color:var(--line); box-shadow:none}
-  .btn.ghost:hover{border-color:var(--ink)}
-  .btn.small{padding:8px 18px; min-height:42px; font-size:.95rem; box-shadow:none}
-  .btn:disabled{opacity:.5; cursor:default}
+.sunball{position:absolute;right:13%;bottom:27%;width:min(38vh,42vw);aspect-ratio:1;border-radius:50%;background:#FFE9A6}
+.moon{position:absolute;right:16%;top:9%;width:clamp(84px,17vh,150px);aspect-ratio:1;border-radius:50%;background:#FFF3C9;box-shadow:0 0 0 22px rgba(255,243,201,.09),0 0 0 52px rgba(255,243,201,.05);opacity:0;overflow:hidden}
+.moon::after{content:"";position:absolute;left:22%;top:26%;width:20%;aspect-ratio:1;border-radius:50%;background:#EFDDA0;box-shadow:38px 30px 0 -4px #EFDDA0,14px 58px 0 -7px #EFDDA0}
+.house{position:absolute;left:37%;bottom:28%;height:21%;aspect-ratio:220/200;transform-origin:50% 100%}.house svg,.mum svg{width:100%;height:100%;display:block;overflow:visible}
 
-  .chip-fixed{position:fixed; left:14px; bottom:14px; z-index:40; display:flex; align-items:center; gap:9px; padding:9px 16px; border-radius:999px; border:1px solid var(--line); background:color-mix(in srgb, var(--surface) 88%, transparent); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); font-size:.86rem; color:var(--ink2); max-width:calc(100vw - 28px)}
-  .chip-fixed .dot{width:9px; height:9px; border-radius:50%; background:var(--s-action); flex:none; box-shadow:0 0 10px var(--s-action)}
-  .chip-fixed .short{display:none}
+.mum{position:absolute;left:0;top:0;opacity:0;z-index:1}.mum .pose{visibility:hidden}.mum[data-p=call] .p-call,.mum[data-p=press] .p-press,.mum[data-p=walk] .p-walk,.mum[data-p=hold] .p-hold,.mum:not([data-p=hold]) .fr,.mum[data-p=hold] .bk{visibility:visible}.mum .fr,.mum .bk{visibility:hidden}
+.shout{position:absolute;left:0;top:0;z-index:3;color:#fff;font:900 clamp(29px,5vw,76px)/1 Gabarito,sans-serif;pointer-events:none}.shout span{position:absolute;left:0;top:0;white-space:pre;opacity:0;will-change:transform}
+.capt{position:absolute;z-index:4;left:var(--gut);bottom:7%;margin:0;color:#fff;font:800 clamp(34px,5vw,72px)/1 Gabarito,sans-serif;letter-spacing:-.03em;pointer-events:none}
+.msg{position:absolute;z-index:4;left:var(--gut);top:9%;max-width:6.4em;margin:0;color:#fff;font:900 clamp(48px,min(7.6vw,14vh),114px)/.95 Gabarito,sans-serif;letter-spacing:-.035em;opacity:0;pointer-events:none}
+.copy{position:relative;z-index:4;padding:clamp(28px,6vh,64px) var(--gut) 0;max-width:calc(900px + var(--gut))}
 
-  /* ---------- hero split ---------- */
-  .split2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); grid-template-areas:"intro stage" "gest stage"; column-gap:56px; align-items:start; padding-block:56px 24px}
-  .intro{grid-area:intro}
-  .gest{grid-area:gest; margin-top:52px}
-  .stage-wrap{grid-area:stage; position:sticky; top:96px; align-self:start}
-  .intro h1{font-size:clamp(2.5rem,4.6vw,4.2rem); font-weight:800; letter-spacing:-0.045em; line-height:.98}
-  .intro .sub{margin-top:22px; font-size:1.25rem; color:var(--ink2); max-width:34ch}
-  .intro .cta{margin-top:30px; display:flex; gap:12px; flex-wrap:wrap}
-  .intro .isl{margin-top:26px; font-size:.95rem; color:var(--ink3); max-width:46ch; border-left:3px solid var(--a); padding-left:14px}
-  .islbtn{margin-top:12px}
-
-  .gest h2{font-size:clamp(1.7rem,3vw,2.4rem)}
-  .gest > p{margin-top:10px; color:var(--ink2)}
-  .rows{margin-top:20px; display:flex; flex-direction:column; gap:10px}
-  .grow-row{--c:var(--a); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 16px; align-items:center; padding:14px 16px 14px 20px; border:1px solid var(--line); border-radius:20px; background:var(--surface); position:relative; transition:background .25s, border-color .25s}
-  .grow-row::before{content:""; position:absolute; left:0; top:14px; bottom:14px; width:4px; border-radius:0 4px 4px 0; background:var(--c)}
-  .grow-row.on{background:color-mix(in srgb, var(--c) 14%, var(--surface)); border-color:var(--c)}
-  .grow-row[data-key="tap"]{--c:var(--s-ping)} .grow-row[data-key="hold"]{--c:var(--s-action)} .grow-row[data-key="long"]{--c:var(--s-urgent)}
-  .grow-row[data-key="double"]{--c:var(--a)} .grow-row[data-key="ctap"]{--c:var(--s-ok)} .grow-row[data-key="csos"]{--c:var(--s-sos)}
-  .grow-row .who{grid-column:1; font-size:.85rem; color:var(--ink3)}
-  .grow-row h3{grid-column:1; font-size:1.2rem; letter-spacing:-0.02em}
-  .grow-row p{grid-column:1; color:var(--ink2); font-size:.98rem}
-  .grow-row .btn{grid-column:2; grid-row:1 / span 3; align-self:center}
-
-  /* ---------- simulator ---------- */
-  .stage{--glow:#7C6BFF; transition:--glow .7s ease; background:radial-gradient(75% 60% at 50% 56%, color-mix(in srgb, var(--glow) 40%, transparent) 0%, transparent 72%), linear-gradient(180deg,#0F1234 0%,#070816 100%); border:1px solid #2A3070; border-radius:36px; padding:20px 20px 22px; color:#E8ECFB; position:relative; overflow:hidden; box-shadow:0 40px 80px -40px rgba(60,40,200,.55)}
-  .stage::before{content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.1) 1px, transparent 1.4px); background-size:24px 24px; pointer-events:none; mask-image:linear-gradient(#000 0%, transparent 75%); -webkit-mask-image:linear-gradient(#000 0%, transparent 75%)}
-  .stage > *{position:relative}
-  .stage-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
-  .stage-head h2{font-size:1rem; font-weight:700; font-family:'Atkinson Hyperlegible','Noto Sans Devanagari',sans-serif; letter-spacing:0; color:#fff}
-  .stage-head p{font-size:.85rem; color:#AAB3DD; margin-top:2px}
-  .stage .btn.ghost{color:#E8ECFB; border-color:#4B5599}
-  .row{display:grid; grid-template-columns:auto minmax(40px,1fr) auto; align-items:center; column-gap:6px; justify-content:center; padding-block:12px 0}
-  .col{display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center}
-  .col .name{font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:1.05rem; letter-spacing:-0.02em; line-height:1.2; color:#fff}
-  .col .desc{font-size:.8rem; color:#AAB3DD; max-width:16ch; line-height:1.35}
-  .link-label{grid-column:1/-1; text-align:center; font-size:.82rem; color:#AAB3DD; margin-top:10px}
-
-  .band{--w:clamp(96px,24vw,126px); width:var(--w); font-size:calc(var(--w) / 10); position:relative; display:flex; flex-direction:column; align-items:center}
-  .strap{width:6.6em; height:4.4em; background:var(--strapc); position:relative}
-  .strap.up{border-radius:1.3em 1.3em .5em .5em}
-  .strap.down{border-radius:.5em .5em 1.3em 1.3em}
-  .strap::after{content:""; position:absolute; left:50%; translate:-50% 0; width:1.2em; height:2.9em; top:.7em; background:radial-gradient(circle at 50% 50%, rgba(0,0,0,.3) 0 .3em, transparent .34em) 0 0 / 100% 1em repeat-y}
-  .body{width:10em; height:15em; border-radius:3.4em; background:linear-gradient(160deg, color-mix(in srgb, var(--bodyc) 82%, #fff) 0%, var(--bodyc) 38%, color-mix(in srgb, var(--bodyc) 82%, #000) 100%); position:relative; margin-block:-.7em; z-index:1; box-shadow:inset 0 .2em .4em rgba(255,255,255,.28), inset 0 -.35em .7em rgba(0,0,0,.22), 0 1.1em 1.8em -.8em rgba(0,0,0,.7)}
-  .band.parent{--bodyc:#23252F; --strapc:#2E303C}
-  .band.child{--bodyc:var(--band); --strapc:color-mix(in srgb, var(--band) 84%, #000)}
-  .wm{position:absolute; left:0; right:0; bottom:1em; text-align:center; font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.1em; letter-spacing:-.05em; color:rgba(255,255,255,.3); pointer-events:none}
-
-  .led{position:absolute; left:50%; top:46%; translate:-50% -50%; width:8em; height:8em; border-radius:50%; border:.42em solid var(--ledc,#5B9BFF); opacity:.45; box-shadow:0 0 1.8em var(--ledc,#5B9BFF), inset 0 0 1em color-mix(in srgb, var(--ledc,#5B9BFF) 50%, transparent); pointer-events:none; transition:opacity .2s}
-  .parent[data-led="awaiting"] .led{--ledc:#5B9BFF; opacity:1; animation:pulse 1s ease-in-out infinite}
-  .parent[data-led="solid"] .led{--ledc:#38D996; opacity:1}
-  .parent[data-led="timeout"] .led{--ledc:#FFC247; opacity:1; animation:pulse 1.8s ease-in-out infinite}
-  .parent[data-led="sos"] .led{--ledc:#FF4F7E; opacity:1; animation:pulse .36s steps(2,jump-none) infinite}
-  @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
-  .pbtn{position:absolute; left:50%; top:46%; translate:-50% -50%; width:6.2em; height:6.2em; border-radius:50%; border:0; padding:0; cursor:pointer; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; background:radial-gradient(circle at 35% 28%, #555a6e, #20222b 72%); box-shadow:0 .35em .7em rgba(0,0,0,.5), inset 0 .12em .2em rgba(255,255,255,.2); transition:transform .08s}
-  .pbtn.down{transform:scale(.94)}
-  .pbtn svg{position:absolute; inset:-.5em; width:calc(100% + 1em); height:calc(100% + 1em); rotate:-90deg; pointer-events:none}
-  .pbtn .arc{fill:none; stroke:#5B9BFF; stroke-width:4; stroke-linecap:round; stroke-dasharray:289; stroke-dashoffset:289}
-  .pbtn .tick{stroke:rgba(255,255,255,.55); stroke-width:2}
-  .pbtn[data-hint="1"]::after{content:""; position:absolute; inset:-1.3em; border-radius:50%; border:.2em solid #5B9BFF; opacity:0; animation:hint 2s ease-out infinite}
-  @keyframes hint{0%{opacity:.7; transform:scale(.8)}100%{opacity:0; transform:scale(1.15)}}
-
-  .screen{position:absolute; left:50%; top:.9em; translate:-50% 0; width:7.6em; height:10.6em; border-radius:2.2em; background:#05060A; color:#F4F6FF; display:grid; place-items:center; text-align:center; overflow:hidden; box-shadow:0 0 0 .14em rgba(255,255,255,.1)}
-  .screen .inner{display:flex; flex-direction:column; align-items:center; gap:.55em; padding:.6em}
-  .screen svg, .scr svg{fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
-  .screen svg{width:3.1em; height:3.1em}
-  .screen .w, .scr .w{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.2em; letter-spacing:.03em; line-height:1}
-  .screen .s{font-size:.64em; opacity:.7; line-height:1.2}
-  .screen .idle svg{width:1.9em; height:1.9em; opacity:.8}
-  .screen.t-ping, .scr.t-ping{color:#7DB1FF}
-  .screen.t-action, .scr.t-action{color:#FFC247}
-  .screen.t-urgent, .scr.t-urgent{background:#8A2410; color:#fff}
-  .screen.t-urgent{animation:flash 1s ease-in-out infinite}
-  .screen.t-ok, .scr.t-ok{color:#4BE6A6}
-  .screen.t-sos, .scr.t-sos{color:#FF7A9E}
-  @keyframes flash{50%{background:#B33216}}
-  .cbtn{position:absolute; left:50%; bottom:.55em; translate:-50% 0; width:2.4em; height:2.4em; border-radius:50%; border:.14em solid rgba(255,255,255,.75); background:rgba(0,0,0,.3); padding:0; cursor:pointer; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
-  .cbtn::before{content:""; position:absolute; inset:-.8em}
-  .cbtn.down{background:rgba(0,0,0,.55); transform:scale(.92)}
-  .cbtn svg{position:absolute; inset:-.35em; width:calc(100% + .7em); height:calc(100% + .7em); rotate:-90deg; pointer-events:none}
-  .cbtn .arc{fill:none; stroke:#FF7A9E; stroke-width:5; stroke-linecap:round; stroke-dasharray:289; stroke-dashoffset:289}
-  .cbtn.static{pointer-events:none}
-  .band.child.buzzing{animation:shake .09s linear infinite}
-  .band.child.buzzing .body{box-shadow:0 0 0 .5em color-mix(in srgb, var(--band) 50%, transparent), inset 0 .2em .4em rgba(255,255,255,.28), 0 1.1em 1.8em -.8em rgba(0,0,0,.7)}
-  @keyframes shake{0%{translate:-.28em 0}50%{translate:.28em 0}100%{translate:-.28em 0}}
-
-  .link{position:relative; height:90px; min-width:40px}
-  .link svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
-  .link .path{stroke:#5560A8; stroke-width:2; stroke-dasharray:3 7; stroke-linecap:round; fill:none}
-  .pkt{position:absolute; top:50%; left:0; width:14px; height:14px; margin-top:-7px; border-radius:50%; background:#7DB1FF; opacity:0; box-shadow:0 0 16px #7DB1FF}
-  .pkt.go-c{animation:fly .5s ease-in-out forwards}
-  .pkt.go-p{background:#FF7A9E; box-shadow:0 0 16px #FF7A9E; animation:flyback .5s ease-in-out forwards}
-  @keyframes fly{0%{left:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:calc(100% - 14px);opacity:0}}
-  @keyframes flyback{0%{left:calc(100% - 14px);opacity:0}12%{opacity:1}88%{opacity:1}100%{left:0;opacity:0}}
-  [data-calm="1"] .pkt.go-c, [data-calm="1"] .pkt.go-p{opacity:1; left:calc(50% - 7px)}
-
-  .wavebox{display:flex; align-items:center; justify-content:center; gap:10px; margin-top:12px; font-size:.82rem; color:#AAB3DD}
-  .wave{display:flex; gap:3px; align-items:center; height:26px}
-  .wave span{width:4px; height:4px; background:#4B5599; border-radius:2px}
-  .wave.on span{background:#A8C8FF; animation:bar .16s ease-in-out infinite alternate; animation-delay:calc(var(--i) * -23ms)}
-  @keyframes bar{from{height:4px}to{height:24px}}
-  [data-calm="1"] .wave.on span{height:16px}
-
-  .tools{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; margin-top:12px; padding-top:12px; border-top:1px solid rgba(255,255,255,.12)}
-  .sw-label{font-size:.85rem; color:#AAB3DD}
-  .swatches{display:flex; gap:10px; margin-top:6px}
-  .swatches button{width:34px; height:34px; border-radius:50%; border:2px solid rgba(255,255,255,.35); background:var(--c); cursor:pointer; padding:0}
-  .swatches button[aria-pressed="true"]{outline:3px solid #7DB1FF; outline-offset:2px}
-  .live{margin-top:12px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.1); border-radius:18px; padding:12px 14px; min-height:96px}
-  .live h3{font-size:.9rem; font-weight:700; color:#AAB3DD; margin-bottom:4px; font-family:'Atkinson Hyperlegible','Noto Sans Devanagari',sans-serif; letter-spacing:0}
-  .live ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px}
-  .live li{font-size:.95rem; line-height:1.4; color:#C9D0EE}
-  .live li:first-child{font-weight:700; color:#fff}
-
-  /* ---------- sections ---------- */
-  section{padding-block:64px}
-  .sec-head{max-width:760px; margin-bottom:30px}
-  .sec-head h2{font-size:clamp(2rem,4vw,3.1rem); font-weight:800; letter-spacing:-0.04em}
-  .sec-head p{margin-top:14px; color:var(--ink2); font-size:1.12rem}
-
-  .vocab{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px}
-  .vc{--c:var(--a); background:radial-gradient(130% 55% at 50% 0%, color-mix(in srgb, var(--c) 24%, transparent), transparent 75%), var(--surface); border:1px solid var(--line); border-radius:26px; padding:18px 16px 20px; display:flex; flex-direction:column; gap:10px}
-  .scr{--w:78px; font-size:calc(var(--w)/10); width:8.2em; height:11em; border-radius:2.4em; background:#05060A; color:#F4F6FF; display:grid; place-items:center; text-align:center; box-shadow:0 0 0 .4em color-mix(in srgb, var(--c) 35%, transparent), 0 .8em 2em -.6em var(--c); align-self:center; margin-block:6px 10px}
-  .scr .inner{display:flex; flex-direction:column; align-items:center; gap:.55em}
-  .scr svg{width:3.2em; height:3.2em}
-  .vc h3{font-size:1.3rem; letter-spacing:-0.03em}
-  .vc .how{font-size:.88rem; color:var(--ink3); margin-top:auto}
-  .vc p{color:var(--ink2); font-size:.96rem}
-  .rhythm{display:flex; gap:6px; height:12px; align-items:center}
-  .rhythm i{display:block; height:8px; width:var(--w); background:var(--c); border-radius:4px; opacity:.3; animation:beat var(--cyc,2.4s) ease-in-out infinite; animation-delay:calc(var(--k) * .28s)}
-  @keyframes beat{0%,55%,100%{opacity:.3}15%,35%{opacity:1}}
-  .ringsw{display:inline-block; width:22px; height:22px; border-radius:50%; border:4px solid var(--c); box-shadow:0 0 12px var(--c)}
-  .ringsw.blink{animation:pulse .5s steps(2,jump-none) infinite}
-
-  .facts{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
-  .fact{background:var(--surface); border:1px solid var(--line); border-radius:26px; padding:22px 20px 24px}
-  .fact .ico{display:grid; place-items:center; width:48px; height:48px; border-radius:16px; background:var(--a-soft); color:var(--a); margin-bottom:18px}
-  .fact .ico svg{width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
-  .fact h3{font-size:1.2rem; margin-bottom:8px; letter-spacing:-0.025em}
-  .fact p{color:var(--ink2); font-size:.98rem}
-
-  .show{background:radial-gradient(70% 60% at 50% 70%, rgba(124,107,255,.35), transparent 75%), linear-gradient(180deg,#10133A 0%,#070816 100%); border:1px solid #2A3070; border-radius:36px; padding:44px 24px 34px; display:flex; flex-wrap:wrap; justify-content:center; gap:34px 38px; color:#E8ECFB}
-  .show .it{display:flex; flex-direction:column; align-items:center; gap:14px}
-  .show .band{--w:clamp(92px,13vw,128px)}
-  .show .cap{font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:1rem; letter-spacing:-0.02em; color:#fff}
-  .show .band.parent .led{--ledc:#5B9BFF; opacity:1}
-  .show .pbtn{cursor:default}
-  .show-note{margin-top:18px; color:var(--ink2); font-size:1rem; max-width:70ch}
-
-  .log{list-style:none; margin:0; padding:0 0 0 26px; border-left:2px solid var(--line); display:flex; flex-direction:column; gap:20px; max-width:780px}
-  .log li{position:relative; display:flex; gap:14px; align-items:baseline; flex-wrap:wrap}
-  .log li::before{content:""; position:absolute; left:-34px; top:.5em; width:14px; height:14px; border-radius:50%; background:var(--bg); border:2px solid var(--ink3)}
-  .log li.done::before{background:var(--s-ok); border-color:var(--s-ok); box-shadow:0 0 12px var(--s-ok)}
-  .log li.next::before{background:var(--s-ping); border-color:var(--s-ping); box-shadow:0 0 12px var(--s-ping)}
-  .chip{font-size:.82rem; font-weight:700; padding:3px 12px; border-radius:999px; flex:none; min-width:76px; text-align:center}
-  .chip.done{background:var(--chip-ok-bg); color:var(--s-ok)}
-  .chip.next{background:var(--chip-next-bg); color:var(--s-ping)}
-  .chip.planned{background:var(--chip-plan-bg); color:var(--ink2)}
-  .log .t{flex:1 1 280px; font-size:1.05rem}
-  .log .d{color:var(--ink3); font-size:.9rem}
-
-  .know{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
-  .know > div{background:var(--surface); border:1px solid var(--line); border-radius:28px; padding:24px}
-  .know > div:first-child{box-shadow:inset 0 4px 0 var(--s-ok)}
-  .know > div:last-child{box-shadow:inset 0 4px 0 var(--s-action)}
-  .know h3{font-size:1.25rem; margin-bottom:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap}
-  .know ul{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px}
-  .know li{padding:12px 14px; border-radius:14px; background:var(--sunk); color:var(--ink2)}
-  .hint{font-weight:400; font-size:.88rem; color:var(--ink3)}
-
-  .limbox{background:var(--surface); border:1px solid var(--line); border-left:6px solid var(--s-action); border-radius:28px; padding:28px 32px; max-width:860px}
-  .limits{margin:0; padding-left:1.2em; display:flex; flex-direction:column; gap:12px; color:var(--ink2); font-size:1.08rem}
-  .limits strong{color:var(--ink)}
-
-  .join{background:radial-gradient(90% 70% at 0% 0%, color-mix(in srgb, var(--a) 22%, transparent), transparent 70%), var(--surface); border:1px solid color-mix(in srgb, var(--a) 45%, var(--line)); border-radius:40px; padding:44px; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:44px}
-  .join h2{font-size:clamp(2rem,3.8vw,3rem); font-weight:800; letter-spacing:-0.04em}
-  .join .lead{margin-top:16px; color:var(--ink2); font-size:1.1rem}
-  .counter{margin-top:26px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
-  .counter div{border-top:3px solid var(--a); padding-top:10px}
-  .counter .n{font-family:'Bricolage Grotesque',sans-serif; font-size:2.2rem; font-weight:800; letter-spacing:-0.04em; line-height:1.05; font-variant-numeric:tabular-nums}
-  .counter .l{font-size:.85rem; color:var(--ink3); line-height:1.3}
-  form{display:flex; flex-direction:column; gap:14px}
-  label{font-size:.95rem; font-weight:700; display:flex; flex-direction:column; gap:6px}
-  input,select{font:inherit; color:var(--ink); background:var(--bg); border:1.5px solid var(--line); border-radius:14px; padding:12px 14px; min-height:50px; width:100%}
-  input:focus,select:focus{border-color:var(--a)}
-  .check{flex-direction:row; align-items:flex-start; gap:10px; font-weight:400; color:var(--ink2)}
-  .check input{width:22px; min-height:22px; margin-top:2px; accent-color:var(--a)}
-  .status{min-height:1.5em; font-weight:700; color:var(--ink2)}
-
-  .need{margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
-  .need li{border:1.5px dashed var(--ink3); border-radius:22px; padding:20px; color:var(--ink2); min-height:96px; display:flex; align-items:center}
-
-  details{border:1px solid var(--line); background:var(--surface); border-radius:20px; padding:4px 22px; margin-bottom:10px}
-  summary{cursor:pointer; font-weight:700; font-size:1.08rem; min-height:52px; display:flex; align-items:center; justify-content:space-between; gap:12px; list-style:none}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+"; font-size:1.6rem; font-weight:400; color:var(--a); line-height:1; transition:rotate .2s}
-  details[open] summary::after{rotate:45deg}
-  details p{padding-bottom:16px; color:var(--ink2); max-width:70ch}
-  .faq{max-width:860px}
-
-  footer{border-top:1px solid var(--line); padding-top:28px; color:var(--ink3); font-size:.95rem; display:flex; flex-direction:column; gap:6px; overflow:hidden}
-  .bigmark{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(5rem,22vw,15rem); letter-spacing:-0.07em; line-height:.9; color:color-mix(in srgb, var(--ink) 9%, transparent); margin-top:18px; user-select:none}
-
-  .world{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
-  .stat{background:var(--surface); border:1px solid var(--line); border-radius:28px; padding:26px 22px 24px; display:flex; flex-direction:column; gap:10px}
-  .stat .big{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; letter-spacing:-0.05em; line-height:.95; font-size:clamp(2.6rem,4.6vw,3.8rem); color:var(--a); font-variant-numeric:tabular-nums}
-  .stat .big small{font-size:.4em; letter-spacing:-0.02em; font-weight:700; margin-left:.15em}
-  .stat .pc{margin-left:0}
-  .stat p{color:var(--ink2); font-size:1rem}
-  .stat .src{margin-top:auto; font-size:.84rem; color:var(--ink3)}
-  .world-note{margin-top:22px; max-width:70ch; font-size:1.12rem; color:var(--ink2); border-left:3px solid var(--a); padding-left:16px}
-  .sources{margin-top:22px; font-size:.92rem; color:var(--ink3); max-width:80ch}
-  .sources ul{margin:6px 0 0; padding-left:1.2em; display:flex; flex-direction:column; gap:4px}
-  .sources a{color:var(--a); text-underline-offset:3px}
-  @media (max-width:1060px){ .world{grid-template-columns:repeat(2,minmax(0,1fr))} }
-  @media (max-width:620px){ .world{grid-template-columns:1fr} }
-  @media (max-width:1060px){
-    .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .need{grid-template-columns:repeat(2,minmax(0,1fr))}
-  }
-  @media (max-width:980px){
-    .split2{grid-template-columns:1fr; grid-template-areas:"intro" "stage" "gest"; row-gap:30px; padding-top:36px}
-    .stage-wrap{position:static}
-    .gest{margin-top:0}
-    .vocab{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .join{grid-template-columns:1fr; padding:28px}
-    .know{grid-template-columns:1fr}
-    html{scroll-padding-top:120px}
-  }
-  @media (max-width:620px){
-    body{font-size:16.5px}
-    .top{border-radius:28px; padding:8px 8px 8px 18px}
-    .top .btn{display:none}
-    .top{gap:8px}
-    .seg button{padding:6px 11px}
-    .tog{padding:6px 11px}
-    .chip-fixed{font-size:.78rem; padding:6px 12px; pointer-events:none}
-    .vocab{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .facts,.need{grid-template-columns:1fr}
-    .stage{padding:16px 12px 18px; border-radius:28px}
-    .col .desc{display:none}
-    .grow-row{grid-template-columns:1fr}
-    .grow-row .btn{grid-column:1; grid-row:auto; justify-self:start; margin-top:8px}
-    .chip-fixed .long{display:none}
-    .chip-fixed .short{display:inline}
-    .show{padding:30px 12px 26px; gap:26px 18px; border-radius:28px}
-    .limbox{padding:22px}
-  }
-
+.land .a{fill:#B49CF0}.land .b{fill:#8C73DE}.land .c{fill:#6650C6}.land .d{fill:#4C38A3}.hs-w{fill:#FFF4E6}.hs-s{fill:#F3D9C8}.hs-r{fill:#FF5A45}.hs-l{fill:#BFD3FF}.hr{fill:#2B1B3A}.hd{fill:#1C1028}.hu{fill:#3B2850}.side{fill:#7A6BC4}
+@supports(color:color-mix(in srgb,red,blue)){.land .a{fill:color-mix(in srgb,#B49CF0,#3F3180 calc(var(--n)*100%))}.land .b{fill:color-mix(in srgb,#8C73DE,#352872 calc(var(--n)*100%))}.land .c{fill:color-mix(in srgb,#6650C6,#2C205C calc(var(--n)*100%))}.land .d{fill:color-mix(in srgb,#4C38A3,#231942 calc(var(--n)*100%))}.hs-w{fill:color-mix(in srgb,#FFF4E6,#6A5BA8 calc(var(--n)*100%))}.hs-s{fill:color-mix(in srgb,#F3D9C8,#55478F calc(var(--n)*100%))}.hs-r{fill:color-mix(in srgb,#FF5A45,#8A2F55 calc(var(--n)*100%))}.hs-l{fill:color-mix(in srgb,#BFD3FF,#FFD84D calc(var(--lit,0)*100%))}.hr{fill:color-mix(in srgb,#2B1B3A,#5B4A92 calc(var(--m,0)*100%))}.hd{fill:color-mix(in srgb,#1C1028,#43366F calc(var(--m,0)*100%))}.hu{fill:color-mix(in srgb,#3B2850,#7263AB calc(var(--m,0)*100%))}.side{fill:color-mix(in srgb,var(--band),#231942 38%)}}
+.idle *{animation-play-state:paused!important}
+.kid .glow{visibility:hidden}.kid.lit .glow{visibility:visible}
+.still{background:var(--ink);color:#fff}.still p{font:900 clamp(44px,8vw,110px)/.98 Gabarito,sans-serif;letter-spacing:-.035em;max-width:9em}.still p+p{font:600 clamp(19px,2vw,24px)/1.5 "Atkinson Hyperlegible Next",sans-serif;letter-spacing:0;margin-top:28px;max-width:34em}.moving .still{display:none}
+.hero h1{font-size:clamp(43px,7vw,100px);line-height:.95;letter-spacing:-.035em;font-weight:900}
+.copy p{font-size:clamp(18px,1.6vw,22px);margin-top:20px;max-width:34em;line-height:1.45}
+.kid{position:absolute;z-index:2;right:15vw;bottom:9%;height:47%;aspect-ratio:240/360;overflow:visible}
+.kid .front,.kid .up,.kid .rings,.kid .look{visibility:hidden}.kid.front .front,.kid.front .up,.kid.buzz .rings,.kid.buzz .look{visibility:visible}
+.kid.front .back,.kid.front .down{visibility:hidden}
+.kid .bod{transform-origin:120px 0}.kid.turn .bod{transform:scaleX(.08);transition:transform .13s ease-in}.kid.front .bod{transition:transform .16s ease-out}
+.kid.front .up{animation:wave .5s ease-in-out 6 alternate;transform-origin:84px 168px}@keyframes wave{to{transform:rotate(16deg)}}
+.kid.buzz .rings circle{animation:rip 1s ease-out 2;transform-origin:50px 234px;opacity:0}.kid .rings circle+circle{animation-delay:.18s!important}@keyframes rip{0%{transform:scale(.3);opacity:1}100%{transform:scale(1);opacity:0}}
+.kite{animation:sway 7s ease-in-out infinite alternate;transform-origin:200px 90px}@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+.arc{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.press{position:absolute;z-index:4;left:var(--gut);bottom:0;display:flex;align-items:center;gap:22px}
+.press svg{height:clamp(190px,31vh,280px);display:block;margin-bottom:-34px;overflow:visible}
+.pbtn{border:0;background:none;padding:0;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.pbtn .cap{transition:transform .08s}.pbtn.down .cap{transform:scale(.93)}
+.press .ring{animation:glow 2.200s ease-in-out infinite}@keyframes glow{50%{opacity:.35}}
+.press .say{color:#fff;font-size:clamp(21px,2vw,28px);max-width:13em;line-height:1.12;font-weight:700}
+@media(max-width:900px){.kid{right:7vw;bottom:23%;height:35%}.sunball{right:12%;bottom:35%}.house{left:7vw;bottom:27%;height:14%}.capt{bottom:6%}.msg{top:6%}.moon{top:32%;right:12%}.kid .look{transform:translate(92px,-196px) scale(.9)}.kid .look path{display:none}.press{gap:14px}.press svg{height:170px;margin-bottom:-8px}.hero>svg.land{height:52%}.press .say{font-size:20px;padding-right:18px}}
+@media(max-width:900px) and (max-height:820px){.copy p{font-size:16px;margin-top:12px}.copy{padding-top:18px}.hero h1{font-size:39px}.kid{height:31%;bottom:17%}.press svg{height:128px}}
+@media(max-width:350px){.hero h1{font-size:35px}.copy p{font-size:15px}.kid{height:28%}header .btn{padding:8px 10px;font-size:14px}.mark{font-size:27px}}
 </style>
 
-<div class="wrap">
-  <header class="top">
-    <a class="mark" href="#top" id="top" aria-label="linki">linki</a>
-    <button type="button" class="tog" id="calm" aria-pressed="false" data-i18n="calm">Calm motion</button>
-    <a class="btn small" href="#join" data-i18n="nav.join">Apply for the pilot</a>
-  </header>
-  <div class="chip-fixed" role="note"><span class="dot" aria-hidden="true"></span><span data-i18n="strip">V1 Pilot Edition. Hand-built prototype. Not certified. Not for sale.</span></div>
+<div class="note">V1 prototype. Not certified, not for sale yet.</div>
+<header>
+  <a class="mark" id="mark" href="#top" aria-label="linki, home"><span aria-hidden="true">l<b>ınkı<i></i><svg viewBox="0 0 100 34" preserveAspectRatio="none"><path d="M9 26Q50-22 91 26" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></b></span></a>
+  <nav aria-label="Main"><a href="#try">How it works</a><a href="#bands">The bands</a><a href="#progress">Where we are</a><a href="#faq">Questions</a></nav>
+  <div class="acts"><a class="btn line" href="#schools">For schools</a><a class="btn" href="#join" data-role="parent">Apply for the pilot</a></div>
+</header>
 
-  <main>
-    <div class="split2">
-      <div class="intro">
-        <h1 data-i18n="hero.h1">One tap on your wrist. A buzz on theirs.</h1>
-        <p class="sub" data-i18n="hero.sub">linki is a pair of phone-free wristbands for Deaf and hard-of-hearing children and their parents. The two bands talk to each other directly.</p>
-        <div class="cta">
-          <a class="btn" href="#join" data-i18n="nav.join">Apply for the pilot</a>
-          <a class="btn ghost" href="#build" data-i18n="hero.build">See what is built</a>
+<main id="top">
+<svg class="trail" id="trail" aria-hidden="true"></svg>
+<div class="garden" id="garden">
+<section class="hero" id="hero" aria-label="Introduction">
+  <div class="lay dusk" id="dusk"></div><div class="lay night" id="night"></div>
+  <svg class="lay stars" id="stars" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" fill="#fff" aria-hidden="true"><circle cx="61" cy="37" r="1.40"/><circle cx="458" cy="248" r="2.30"/><circle cx="855" cy="459" r="3.20"/><circle cx="1252" cy="110" r="1.85"/><circle cx="209" cy="321" r="2.75"/><circle cx="606" cy="532" r="1.40"/><circle cx="1003" cy="183" r="2.30"/><circle cx="1400" cy="394" r="3.20"/><circle cx="357" cy="45" r="1.85"/><circle cx="754" cy="256" r="2.75"/><circle cx="1151" cy="467" r="1.40"/><circle cx="108" cy="118" r="2.30"/><circle cx="505" cy="329" r="3.20"/><circle cx="902" cy="540" r="1.85"/><circle cx="1299" cy="191" r="2.75"/><circle cx="256" cy="402" r="1.40"/><circle cx="653" cy="53" r="2.30"/><circle cx="1050" cy="264" r="3.20"/><circle cx="7" cy="475" r="1.85"/><circle cx="404" cy="126" r="2.75"/><circle cx="801" cy="337" r="1.40"/><circle cx="1198" cy="548" r="2.30"/><circle cx="155" cy="199" r="3.20"/><circle cx="552" cy="410" r="1.85"/><circle cx="949" cy="61" r="2.75"/><circle cx="1346" cy="272" r="1.40"/><circle cx="303" cy="483" r="2.30"/><circle cx="700" cy="134" r="3.20"/><circle cx="1097" cy="345" r="1.85"/><circle cx="54" cy="556" r="2.75"/><circle cx="451" cy="207" r="1.40"/><circle cx="848" cy="418" r="2.30"/><circle cx="1245" cy="69" r="3.20"/><circle cx="202" cy="280" r="1.85"/><circle cx="599" cy="491" r="2.75"/><circle cx="996" cy="142" r="1.40"/><circle cx="1393" cy="353" r="2.30"/><circle cx="350" cy="4" r="3.20"/><circle cx="747" cy="215" r="1.85"/><circle cx="1144" cy="426" r="2.75"/><circle cx="101" cy="77" r="1.40"/><circle cx="498" cy="288" r="2.30"/><circle cx="895" cy="499" r="3.20"/><circle cx="1292" cy="150" r="1.85"/><circle cx="249" cy="361" r="2.75"/><circle cx="646" cy="12" r="1.40"/><circle cx="1043" cy="223" r="2.30"/><circle cx="0" cy="434" r="3.20"/><circle cx="397" cy="85" r="1.85"/><circle cx="794" cy="296" r="2.75"/><circle cx="1191" cy="507" r="1.40"/><circle cx="148" cy="158" r="2.30"/><circle cx="545" cy="369" r="3.20"/><circle cx="942" cy="20" r="1.85"/><circle cx="1339" cy="231" r="2.75"/><circle cx="296" cy="442" r="1.40"/><circle cx="693" cy="93" r="2.30"/><circle cx="1090" cy="304" r="3.20"/></svg>
+  <div class="moon" id="moon"></div><div class="sunball" id="sun"></div>
+  <svg class="land" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 190Q220 70 470 160T900 130T1440 150V520H0Z" class="a"/>
+    <path d="M0 270Q300 150 640 240T1440 210V520H0Z" class="b"/>
+    <path d="M0 350Q420 250 820 320T1440 290V520H0Z" class="c"/>
+    <path d="M0 430Q380 360 760 410T1440 380V520H0Z" class="d"/>
+  </svg>
+  <div class="house" id="house" aria-hidden="true"><svg viewBox="0 0 220 200"><path class="hs-s" d="M150 40H172V84H150Z"/><path class="hs-w" d="M28 88L110 26L192 88V200H28Z"/><path class="hs-s" d="M110 26L192 88V200H132V44Z"/><path class="hs-r" d="M8 98L110 14L212 98L200 112L110 38L20 112Z"/><path class="hs-l" d="M48 112H100V158H48Z"/><path d="M48 112H100V158H48ZM74 112V158M48 135H100" fill="none" stroke="#fff" stroke-width="6"/><path d="M136 118H176V200H136Z" fill="#5B47E8"/><circle cx="168" cy="162" r="3.500" fill="#FFD84D"/><path d="M12 200Q14 178 34 180Q44 166 58 180Q74 178 76 200Z" fill="#3E8F73"/></svg></div>
+  <div class="mum" id="mum" data-p="call" aria-hidden="true"><svg viewBox="0 0 240 500">
+    <ellipse cx="120" cy="492" rx="76" ry="9" fill="#150E2E" opacity=".35"/>
+    <path d="M101 350V474M140 350V474" stroke="#EDE4FF" stroke-width="32"/><path d="M82 466H118V491H68Q66 474 82 466ZM124 466H160Q176 474 174 491H124Z" fill="#8A5232"/>
+    <g class="pose p-walk p-hold"><path d="M86 210L66 296" stroke="#38B598" stroke-width="32" stroke-linecap="round"/><circle cx="60" cy="318" r="14" fill="#B97547"/><path d="M52 296L77 302" stroke="#3A3553" stroke-width="18"/></g>
+    <g class="pose p-walk"><path d="M154 210L174 296" stroke="#1F8A76" stroke-width="32" stroke-linecap="round"/><circle cx="179" cy="318" r="14" fill="#B97547"/></g>
+    <path d="M78 194Q120 170 162 194L174 366Q120 384 66 366Z" fill="#2FA58C"/><path d="M138 181Q152 186 162 194L174 366Q154 374 140 376Z" fill="#1F8A76"/>
+    <g class="fr"><path d="M72 104Q70 48 120 46Q170 48 168 104Q172 150 150 160H90Q68 150 72 104Z" class="hr"/><path d="M106 150H134V186Q120 196 106 186Z" fill="#A9683F"/><path d="M82 100Q84 74 120 74T158 100Q160 160 120 164Q80 160 82 100Z" fill="#B97547"/><path d="M78 104Q84 62 124 62Q158 64 162 104Q140 98 128 80Q110 102 78 104Z" class="hr"/><circle cx="106" cy="116" r="4.500" fill="#231942"/><circle cx="138" cy="116" r="4.500" fill="#231942"/></g>
+    <g class="pose p-call"><ellipse cx="122" cy="142" rx="9" ry="10" fill="#6E1F2B"/><path d="M84 212L52 214L92 156" fill="none" stroke="#38B598" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"/><path d="M156 212L188 214L150 156" fill="none" stroke="#1F8A76" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96" cy="146" r="13" fill="#A9683F"/><circle cx="148" cy="146" r="13" fill="#A9683F"/></g>
+    <g class="pose p-press p-walk"><path d="M108 138Q122 150 137 138" fill="none" stroke="#231942" stroke-width="4" stroke-linecap="round"/></g>
+    <g class="pose p-press"><path d="M84 212L74 276L134 270" fill="none" stroke="#38B598" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><circle cx="156" cy="268" r="13" fill="#A9683F"/><rect x="118" y="252" width="22" height="34" rx="8" fill="#231942"/><circle cx="129" cy="268" r="7" fill="#FFD84D"/><path d="M156 212L186 244L146 254" fill="none" stroke="#1F8A76" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/><circle cx="133" cy="257" r="11" fill="#A9683F"/></g>
+    <g class="bk"><path d="M104 150H136V188H104Z" fill="#A9683F"/><path d="M72 104Q70 48 120 46Q170 48 168 104Q172 156 120 160Q68 156 72 104Z" class="hr"/><circle cx="120" cy="50" r="24" class="hu"/><path d="M96 54Q120 70 144 54" fill="none" stroke="#FFD84D" stroke-width="6" stroke-linecap="round"/><path d="M154 212L222 296" stroke="#38B598" stroke-width="31" stroke-linecap="round"/><circle cx="233" cy="309" r="14" fill="#B97547"/></g>
+  </svg></div>
+  <div class="shout" id="shout" aria-hidden="true"></div>
+  <svg class="arc" id="arc" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 11" stroke-linecap="round"/><circle r="0" fill="#FFD84D"/></svg>
+  <div class="copy" id="copy">
+    <h1>A tap on the shoulder, from across the garden.</h1>
+    <p>linki is a pair of phone-free wristbands for Deaf and hard-of-hearing children and their parents. You press yours. Theirs buzzes. They turn around.</p>
+  </div>
+
+  <svg class="kid" id="kid" viewBox="0 0 240 360" role="img" aria-label="Drawing of a child in a coral raincoat flying a kite, facing away from you.">
+    <g class="kw" id="kw"><g class="kite"><path d="M200 90Q250-20 236-128" fill="none" stroke="#231942" stroke-width="2"/><g transform="translate(236 -168) rotate(14)"><path d="M0-52L36 0L0 46L-36 0Z" fill="#FFD84D"/><path d="M0-52L36 0L0 46Z" fill="#FFB52E"/><path d="M-36 0H36M0-52V46" stroke="#231942" stroke-width="2"/><path d="M0 46Q-22 66-4 84T-12 122" fill="none" stroke="#231942" stroke-width="2"/><path d="M-18 60l14 2-8 11zM-14 92l15 1-9 11z" fill="#FF5A45"/></g></g></g>
+    <ellipse cx="120" cy="352" rx="82" ry="9" fill="#231942" opacity=".28"/>
+    <g class="bod">
+      <path d="M100 262V326M141 262V326" stroke="#CDBBFF" stroke-width="27"/><path d="M85 310H114V350H74Q72 334 85 332ZM127 310H156V332Q169 334 167 350H127Z" fill="#FFD84D"/><path d="M74 343H114V351H74ZM127 343H167V351H127Z" fill="#E0A81E"/>
+      <path d="M158 168L194 106" stroke="#E64531" stroke-width="31" stroke-linecap="round"/><circle cx="201" cy="92" r="13" fill="#A9683F"/>
+      <path d="M80 152Q120 130 160 152L183 270Q120 292 57 270Z" fill="#FF5A45"/><path d="M134 139Q150 144 160 152L183 270Q160 279 138 281Z" fill="#E64531"/>
+      <g class="down"><path d="M84 168L56 226" stroke="#FF6F5B" stroke-width="31" stroke-linecap="round"/><circle cx="47" cy="250" r="13" fill="#A9683F"/><path d="M38 228L65 239" stroke="#231942" stroke-width="13"/><rect x="40" y="222" width="22" height="24" rx="8" transform="rotate(23 51 234)" fill="#CDBBFF"/><g class="glow"><circle cx="51" cy="234" r="30" fill="#6FA0FF" opacity=".35"/><rect x="40" y="222" width="22" height="24" rx="8" transform="rotate(23 51 234)" fill="#BFD3FF"/></g></g>
+      <g class="up"><path d="M84 168L46 112" stroke="#FF6F5B" stroke-width="31" stroke-linecap="round"/><circle cx="33" cy="90" r="14" fill="#A9683F"/><path d="M27 88L20 70M33 84L32 64M40 86L45 69" stroke="#A9683F" stroke-width="7" stroke-linecap="round"/><rect x="30" y="97" width="24" height="24" rx="8" transform="rotate(-33 42 109)" fill="#CDBBFF"/></g>
+      <g class="back"><path d="M80 146Q120 178 160 146Q152 128 120 128T80 146Z" fill="#C93624"/><path d="M68 92Q66 42 120 40Q174 42 172 92Q174 132 156 138Q120 152 84 138Q66 132 68 92Z" class="hr"/><path d="M120 40Q174 42 172 92Q174 132 156 138Q146 142 136 144Q156 96 120 40Z" class="hd"/></g>
+      <g class="front"><path d="M80 148Q120 172 160 148L152 136H88Z" fill="#C93624"/><path d="M120 166V282" stroke="#C93624" stroke-width="3"/><path d="M78 232H100M140 232H162" stroke="#C93624" stroke-width="5" stroke-linecap="round"/><path d="M68 92Q66 42 120 40Q174 42 172 92Q174 128 160 134H80Q66 128 68 92Z" class="hr"/><path d="M80 90Q82 70 120 70T160 90Q162 144 120 146Q78 144 80 90Z" fill="#B97547"/><path d="M76 92Q84 56 120 56Q160 58 164 94Q144 88 134 70Q112 90 76 92Z" class="hr"/><circle cx="103" cy="106" r="5" fill="#231942"/><circle cx="138" cy="106" r="5" fill="#231942"/><circle cx="92" cy="119" r="7" fill="#E58A6B" opacity=".7"/><circle cx="149" cy="119" r="7" fill="#E58A6B" opacity=".7"/><path d="M106 120Q120 138 135 120Z" fill="#fff" stroke="#231942" stroke-width="3" stroke-linejoin="round"/></g>
+    </g>
+    <g class="rings" fill="none" stroke="#fff" stroke-width="5"><circle cx="50" cy="234" r="46"/><circle cx="50" cy="234" r="68"/></g>
+    <g class="look"><path d="M4 214L36 232L8 246Z" fill="#fff"/><circle cx="-34" cy="222" r="50" fill="#fff"/><circle cx="-34" cy="222" r="43" fill="#07050F"/><circle cx="-34" cy="222" r="39" fill="none" stroke="#2F6BFF" stroke-width="5"/><text x="-34" y="230" text-anchor="middle" fill="#fff" font-family="Gabarito,sans-serif" font-weight="800" font-size="23">LOOK</text></g>
+  </svg>
+
+  <div class="press" id="press">
+    <button class="pbtn" id="heroBtn" aria-label="Press the Parent Band"><svg viewBox="-24 -29 48 74" aria-hidden="true">
+      <path d="M-10 20H10V58H-10Z" fill="#383350"/><path d="M4 20H10V58H4Z" fill="#2B2641"/><use href="#shell" fill="#1E1A33"/><use href="#shell" fill="#4A4463" transform="translate(-.5 -.7) scale(.965)"/><use href="#shell" fill="#3A3553" transform="scale(.9)"/>
+      <circle r="16.500" fill="#1B1730"/><circle class="ring" r="14.900" fill="none" stroke="#FFD84D" stroke-width="2.400"/><g class="cap"><circle r="12.200" fill="#565072"/><circle r="10.400" fill="#474160"/><path d="M-7.500-4A8.500 8.500 0 0 1 2-8.200" fill="none" stroke="#8C86AB" stroke-width="1.100" stroke-linecap="round"/></g></svg></button>
+    <p class="say" id="heroSay" aria-live="polite">Press your band.</p>
+  </div>
+  <p class="capt" id="capt" aria-hidden="true"></p>
+  <p class="msg" id="msg" aria-hidden="true">Being heard starts with being seen.</p>
+  <p class="vh">You call “Dinner's ready!” and it does not get there. You tap your band, and they turn around. Being heard starts with being seen.</p>
+</section></div>
+<section class="band still"><div class="in"><p>Being heard starts with being seen.</p><p>You call, and it does not get there. You tap your band, and they turn around.</p></div></section>
+
+<style>
+.ways{background:var(--ink);color:#fff}
+.ways .in{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(40px,5vw,80px);align-items:center}
+.ways ul{list-style:none;margin:0;padding:0}.ways li{display:flex;align-items:center;gap:clamp(16px,2.500vw,34px);font:800 clamp(33px,4.700vw,64px)/1 Gabarito,sans-serif;letter-spacing:-.03em;padding:clamp(10px,1.3vw,18px) 0}
+.ways li svg{flex:none;width:clamp(56px,7vw,96px);height:auto}.ways li:last-child{color:var(--sun)}
+.ways p{font-size:clamp(19px,1.7vw,23px)}.ways p+p{margin-top:1em}
+.ways{position:relative}.ways::after{content:"";position:absolute;inset:0;background:#0A0618;opacity:0;pointer-events:none;z-index:3}.ways.flick::after{animation:flick .9s ease-in-out}@keyframes flick{40%,55%{opacity:.8}}
+.ways svg g{transform-box:view-box}.act .hand{transform-origin:50px 88px;animation:hi .34s ease-in-out 6 alternate}@keyframes hi{from{transform:rotate(-13deg)}to{transform:rotate(15deg)}}
+.act.stomp{animation:thud .62s cubic-bezier(.5,0,.9,.4)}@keyframes thud{0%{transform:none}45%{transform:translateY(-26px)}72%{transform:translateY(5px)}84%{transform:translateY(-3px)}}
+.act .arm{animation:poke .42s ease-in-out .1s 2}@keyframes poke{0%{transform:none}25%{transform:translate(9px,-5px)}65%{transform:translate(-3px,2px)}}.act.nudge{animation:nud .42s ease-in-out .1s 2}@keyframes nud{65%{transform:none}80%{transform:translateX(-12px) rotate(-.7deg)}}
+@media(max-width:860px){.ways .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ways dark">
+  <div class="in">
+    <div><h2 class="vh">How families get each other's attention</h2>
+    <ul id="ways">
+      <li><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="#CDBBFF"/><g class="hand"><path d="M36 74V40M46 70V28M56 70V30M66 72V40M26 56L38 70" stroke="#8A5232" stroke-width="10" stroke-linecap="round"/><path d="M32 52H71V72Q66 88 50 88T32 72Z" fill="#8A5232"/></g><path d="M14 40Q12 26 22 18M82 40Q84 26 76 18" fill="none" stroke="#231942" stroke-width="4" stroke-linecap="round"/></svg>You wave.</li>
+      <li><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="#FF5A45"/><path d="M38 14H60V48Q82 50 82 66H38Z" fill="#FFD84D"/><path d="M36 66H83V74H36Z" fill="#231942"/><path d="M20 82H76M12 72H26M10 62H24" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>You stamp the floor.</li>
+      <li><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="#5B47E8"/><path d="M48 2V24" stroke="#fff" stroke-width="4"/><path d="M30 46Q32 24 48 24T66 46Z" fill="#fff"/><path d="M38 46A10 10 0 0 0 58 46Z" fill="#FFD84D"/><path d="M48 64V76M30 60L22 70M66 60L74 70" stroke="#FFD84D" stroke-width="5" stroke-linecap="round"/></svg>You flick the lights.</li>
+      <li><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="#FFD84D"/><path d="M14 80Q16 52 44 50Q70 52 74 80Q60 94 46 94T14 80Z" fill="#FF5A45"/><circle cx="42" cy="34" r="18" fill="#2B1B3A"/><g class="arm"><path d="M92 38L70 50" stroke="#5B47E8" stroke-width="15"/><path d="M74 48L60 57" stroke="#B97547" stroke-width="11" stroke-linecap="round"/></g></svg>You tap a shoulder.</li>
+    </ul></div>
+    <div><p>Families with a Deaf child already have a hundred ways to say “look at me”. They are good ways.</p><p>But a wave has to be seen, and a shoulder has to be within reach. linki is for the moment you are at the kitchen door and they are at the far end of the garden, busy with a kite.</p></div>
+  </div>
+</section>
+
+<style>
+.try{background:var(--f,#D8E4FF);transition:background .35s}
+.try .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 60px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.rig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:center}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(24px,.42fr) minmax(0,1fr);align-items:start;text-align:center}
+.pair svg.bd{width:100%;max-height:480px;display:block;overflow:hidden}.pair .btnhost{width:100%;display:block}
+.pair h3{margin-top:14px}.pair small{display:block;font-size:16px;line-height:1.35}
+.wire{position:relative;height:0;border-top:4px dotted var(--ink);margin-top:212%}
+.wire i{position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--ink);opacity:0}
+.wire i.c{animation:go .42s linear}.wire i.p{animation:go .42s linear reverse}@keyframes go{0%{left:0;opacity:1}100%{left:calc(100% - 20px);opacity:1}}
+.led{fill:none;stroke:#5A5478;stroke-width:2.600}.led.wait{stroke:var(--t);animation:glow 1s infinite}.led.ok{stroke:#2FE09A}.led.slow{stroke:#FFB52E;animation:glow 2.400s infinite}.led.sos{stroke:#FF3E7A;animation:glow .8s infinite}
+.hold{fill:none;stroke:#fff;stroke-width:1.600;stroke-dasharray:82;stroke-dashoffset:82;transform:rotate(-90deg)}
+.bd.shake{animation:shk .07s linear infinite alternate}@keyframes shk{from{transform:translateX(-1.500px)}to{transform:translateX(1.500px)}}
+.said{min-height:3.3em;margin-top:22px;font-weight:600;max-width:none}
+.beat{display:flex;gap:7px;height:16px;justify-content:center;margin-top:14px}.beat i{height:16px;border-radius:9px;background:var(--ink)}
+.moments{display:grid;gap:4px}
+.moments button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;text-align:left;width:100%;padding:16px 20px;border:0;border-radius:18px;background:none;color:inherit;font:inherit;cursor:pointer}
+.moments button:hover{background:rgba(255,255,255,.45)}.moments button[aria-pressed=true]{background:#fff}
+.moments b{font:800 clamp(23px,2.200vw,31px)/1.1 Gabarito,sans-serif;letter-spacing:-.02em}.moments span{grid-column:1;font-size:16.500px}
+.moments em{grid-column:2;grid-row:1/3;font:800 16px/1 Gabarito,sans-serif;color:#fff;background:#07050F;border-radius:99px;padding:11px 14px}
+.try .foot{margin-top:28px;font-size:17px}
+@media(max-width:940px){.rig,.try .top{grid-template-columns:minmax(0,1fr)}.pair{max-width:520px;margin:auto;width:100%}.moments button{padding:14px 14px}}
+</style>
+<section class="band try" id="try">
+  <div class="in">
+    <div class="top"><h2>Small words for the whole day</h2><p>Pick a moment and watch both bands, or press and hold the band buttons yourself. This is a simulation of our firmware, not a video of a finished product.</p></div>
+    <div class="rig">
+      <div>
+        <div class="pair">
+          <div><button class="pbtn btnhost" id="pBtn" aria-label="Parent Band button. Tap, hold, or double tap."><svg class="bd" viewBox="-27 -48 54 96" aria-hidden="true"><use href="#parentBody" x="-32" y="-58" width="64" height="116"/><circle r="16.500" fill="#1B1730"/><circle class="led" id="led" r="14.900"/><g class="cap"><circle r="12.200" fill="#565072"/><circle r="10.400" fill="#474160"/><path d="M-7.500-4A8.500 8.500 0 0 1 2-8.200" fill="none" stroke="#8C86AB" stroke-width="1.100" stroke-linecap="round"/></g><circle class="hold" id="pHold" r="13"/></svg></button><h3>Parent Band</h3><small>One button, one ring of light</small></div>
+          <div class="wire" aria-hidden="true"><i id="pkt"></i></div>
+          <div><button class="pbtn btnhost" id="cBtn" aria-label="Child Band button. Tap for Got it. Hold for SOS."><svg class="bd" id="cBand" viewBox="-27 -48 54 96" aria-hidden="true"><use href="#childBody" x="-32" y="-58" width="64" height="116"/><g id="face"></g><circle class="hold" id="cHold" r="15.600" style="stroke-dasharray:98.100;stroke-dashoffset:98.100"/></svg></button><h3>Child Band</h3><small>A screen, a buzz, one button</small><div class="beat" id="beat" aria-hidden="true"></div></div>
         </div>
-        <p class="isl" data-i18n="hero.isl">Every video we publish has captions. Any video with speech will also have sign-language interpretation.</p>
-        <span data-isl="hero"></span>
+        <p class="said" id="said" aria-live="polite">Pick a moment to start.</p>
       </div>
-
-      <div class="stage-wrap" id="try">
-        <div class="stage">
-          <div class="stage-head">
-            <div>
-              <h2 data-i18n="stage.title">Website simulation of the V1 firmware</h2>
-              <p data-i18n="stage.sim">Press and hold the buttons. This is not a video and not a real unit.</p>
-            </div>
-            <button type="button" class="btn ghost small" id="reset" data-i18n="reset">Reset</button>
-          </div>
-
-          <div class="row">
-            <div class="col">
-              <div class="band parent" id="pBand" data-led="idle">
-                <div class="strap up"></div>
-                <div class="body">
-                  <div class="led"></div>
-                  <button type="button" class="pbtn" id="pBtn" data-hint="1" aria-label="Parent Band button. Tap, hold, or double tap.">
-                    <svg viewBox="0 0 100 100" aria-hidden="true">
-                      <circle class="arc" id="pArc" cx="50" cy="50" r="46"/>
-                      <line class="tick" x1="50" y1="1" x2="50" y2="9" transform="rotate(131 50 50)"/>
-                    </svg>
-                  </button>
-                  <span class="wm">linki</span>
-                </div>
-                <div class="strap down"></div>
-              </div>
-              <div class="name" data-i18n="band.parent">Parent Band</div>
-              <div class="desc" data-i18n="band.parent.d">One button, a light ring, no screen</div>
-            </div>
-
-            <div class="link" aria-hidden="true">
-              <svg viewBox="0 0 100 90" preserveAspectRatio="none"><path class="path" d="M0 45H100" vector-effect="non-scaling-stroke"/></svg>
-              <span class="pkt" id="pkt"></span>
-            </div>
-
-            <div class="col">
-              <div class="band child" id="cBand">
-                <div class="strap up"></div>
-                <div class="body">
-                  <div class="screen" id="cScreen" aria-hidden="true"></div>
-                  <button type="button" class="cbtn" id="cBtn" aria-label="Child Band button. Tap to say Got it. Hold for SOS.">
-                    <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="arc" id="cArc" cx="50" cy="50" r="46"/></svg>
-                  </button>
-                </div>
-                <div class="strap down"></div>
-              </div>
-              <div class="name" data-i18n="band.child">Child Band</div>
-              <div class="desc" data-i18n="band.child.d">Screen, buzz, one button</div>
-            </div>
-
-            <p class="link-label" data-i18n="link.label">Direct radio link: no phone, no router, no internet</p>
-          </div>
-
-          <div class="wavebox" aria-hidden="true">
-            <span data-i18n="wave.label">Vibration</span>
-            <div class="wave" id="wave"></div>
-          </div>
-
-          <div class="tools">
-            <div>
-              <div class="sw-label" data-i18n="colour.label">Child Band colour</div>
-              <div class="swatches" role="group" aria-label="Child Band colour" id="swatches"></div>
-            </div>
-          </div>
-
-          <div class="live" aria-live="polite">
-            <h3 data-i18n="live.title">What just happened</h3>
-            <ol id="liveList"></ol>
-          </div>
-        </div>
-      </div>
-
-      <div class="gest" id="gestures">
-        <h2 data-i18n="g.h2">Two buttons, six gestures</h2>
-        <p data-i18n="g.p">Each row is one thing a button can say. Press Show me, or try the real buttons on the simulator. The row lights up when you do.</p>
-        <div class="rows">
-          <div class="grow-row" data-key="tap">
-            <span class="who" data-i18n="who.parent">Parent Band</span>
-            <h3 data-i18n="g.tap.t">Tap</h3>
-            <p data-i18n="g.tap.d">Ping. The child feels one short buzz and sees LOOK.</p>
-            <button type="button" class="btn ghost small play" data-play="tap" data-i18n="g.play">Show me</button>
-          </div>
-          <div class="grow-row" data-key="hold">
-            <span class="who" data-i18n="who.parent">Parent Band</span>
-            <h3 data-i18n="g.hold.t">Hold half a second</h3>
-            <p data-i18n="g.hold.d">Action. Shows DINNER at home, or WAIT outdoors.</p>
-            <button type="button" class="btn ghost small play" data-play="hold" data-i18n="g.play">Show me</button>
-          </div>
-          <div class="grow-row" data-key="long">
-            <span class="who" data-i18n="who.parent">Parent Band</span>
-            <h3 data-i18n="g.long.t">Hold past 1 second</h3>
-            <p data-i18n="g.long.d">Urgent. COME NOW at home, STOP outdoors. It buzzes again every 2.5 seconds until the child taps Got it.</p>
-            <button type="button" class="btn ghost small play" data-play="long" data-i18n="g.play">Show me</button>
-          </div>
-          <div class="grow-row" data-key="double">
-            <span class="who" data-i18n="who.parent">Parent Band</span>
-            <h3 data-i18n="g.double.t">Double tap</h3>
-            <p data-i18n="g.double.d">Switch between Home and Outdoor. Two Pings go out on the way.</p>
-            <button type="button" class="btn ghost small play" data-play="double" data-i18n="g.play">Show me</button>
-          </div>
-          <div class="grow-row" data-key="ctap">
-            <span class="who" data-i18n="who.child">Child Band</span>
-            <h3 data-i18n="g.ctap.t">Tap</h3>
-            <p data-i18n="g.ctap.d">Got it. Confirms an urgent message. The Parent ring turns green.</p>
-            <button type="button" class="btn ghost small play" data-play="ctap" data-i18n="g.play">Show me</button>
-          </div>
-          <div class="grow-row" data-key="csos">
-            <span class="who" data-i18n="who.child">Child Band</span>
-            <h3 data-i18n="g.csos.t">Hold 1 second</h3>
-            <p data-i18n="g.csos.d">SOS. The Parent ring flashes red until the parent taps.</p>
-            <button type="button" class="btn ghost small play" data-play="csos" data-i18n="g.play">Show me</button>
-          </div>
-        </div>
-        <span data-isl="gestures"></span>
+      <div class="moments" id="moments">
+        <button data-m="look" aria-pressed="false"><b>The moon is out.</b><span>Parent taps once. One short buzz.</span><em>LOOK</em></button>
+        <button data-m="dinner" aria-pressed="false"><b>Food's on the table.</b><span>Parent holds half a second, at home. Two short buzzes.</span><em>DINNER</em></button>
+        <button data-m="wait" aria-pressed="false"><b>Hang on, my shoelace.</b><span>The same hold, outdoors. Two short buzzes.</span><em>WAIT</em></button>
+        <button data-m="now" aria-pressed="false"><b>Time to come in.</b><span>Parent holds past one second. Three long buzzes, repeated.</span><em>COME NOW</em></button>
+        <button data-m="got" aria-pressed="false"><b>I saw it.</b><span>Child taps. The parent's ring turns green.</span><em>GOT IT</em></button>
+        <button data-m="sos" aria-pressed="false"><b>I need you.</b><span>Child holds one second. The parent's ring flashes.</span><em>SOS</em></button>
       </div>
     </div>
+    <p class="foot">Double tap the Parent Band to switch between Home and Outdoor. Outdoors, the long hold says STOP. <span id="vib" hidden>Your phone may buzz in the same rhythm, so hold it in your hand.</span></p>
+  </div>
+</section>
 
-    <section id="world">
-      <div class="sec-head">
-        <h2 data-i18n="w.h2">This is a worldwide problem</h2>
-        <p data-i18n="w.p">Hearing loss is common, and most people with disabling hearing loss live in low- and middle-income countries. These are the figures we have checked against their sources.</p>
-      </div>
-      <div class="world">
-        <div class="stat"><div class="big">430<small data-i18n="w.m">million</small></div><p data-i18n="w.1">people need rehabilitation for disabling hearing loss. That is over 5% of the world.</p><span class="src" data-i18n="w.src.who">WHO, March 2026</span></div>
-        <div class="stat"><div class="big">95.1<small data-i18n="w.m">million</small></div><p data-i18n="w.2">children aged 5 to 19 live with hearing loss.</p><span class="src" data-i18n="w.src.who">WHO, March 2026</span></div>
-        <div class="stat"><div class="big">~80<small class="pc">%</small></div><p data-i18n="w.3">of people with disabling hearing loss live in low- and middle-income countries.</p><span class="src" data-i18n="w.src.who">WHO, March 2026</span></div>
-        <div class="stat"><div class="big">90<small class="pc">%+</small></div><p data-i18n="w.4">of deaf children are born to hearing parents.</p><span class="src" data-i18n="w.src.ndcs">NDCS, citing a 2004 study of US children</span></div>
-      </div>
-      <p class="world-note" data-i18n="w.note">Most deaf children have hearing parents, and many families are still finding a way to talk. linki is not a language and does not replace one. It is one simple signal between a parent and a child, for everyday moments.</p>
-      <div class="sources"><span data-i18n="w.src.h">Where the numbers come from</span>
-        <ul>
-          <li><a href="https://www.who.int/News-Room/Fact-Sheets/Detail/Deafness-and-Hearing-Loss" target="_blank" rel="noopener">World Health Organization: Deafness and hearing loss fact sheet</a></li>
-          <li><a href="https://www.ndcs.org.uk/about-us/news-and-media/deaf-statistics" target="_blank" rel="noopener">National Deaf Children's Society (UK): Deaf statistics</a></li>
-        </ul>
-      </div>
-    </section>
+<style>
+.bands{background:#fff}
+.duo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);margin-top:clamp(32px,4vw,56px);align-items:stretch}
+.show{background:var(--band);border-radius:40px;overflow:hidden;position:relative;display:grid;grid-template-columns:1fr 1fr;padding:0 6% ;min-height:clamp(420px,46vw,600px);transition:background .3s}
+.show::before{content:"";position:absolute;inset:0;background:#fff;opacity:.45}
+.show svg{position:relative;width:100%;height:100%}.show svg+svg{transform:rotate(8deg)}.show svg:first-of-type{transform:rotate(-7deg)}
+.show p{position:absolute;left:24px;bottom:16px;font-size:15px;background:#fff;border-radius:99px;padding:4px 14px}
+.cols{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}.cols button{min-height:48px;display:flex;align-items:center;gap:10px;border:2px solid transparent;background:var(--mist);border-radius:99px;padding:6px 18px 6px 8px;font-size:16px;font-weight:600;font-family:inherit;color:inherit;cursor:pointer}
+.cols i{width:30px;height:30px;border-radius:50%;background:var(--c)}.cols button[aria-pressed=true]{border-color:var(--ink)}
+.fix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,5vw,80px);align-items:center;margin-top:clamp(64px,9vw,130px)}.fix h3{font-size:clamp(32px,4vw,54px);line-height:1.02;letter-spacing:-.02em}.fix p{margin-top:18px}.fix svg{width:100%;height:auto;display:block;overflow:visible}.fix small{font-size:15px}
+.fix text{font:700 25px Gabarito,sans-serif;fill:var(--ink)}
+@media(max-width:860px){.fix{grid-template-columns:minmax(0,1fr)}}
+dl{margin:0;display:grid;align-content:space-between;gap:20px}dt{font:800 24px/1.15 Gabarito,sans-serif;letter-spacing:-.01em}dd{margin:4px 0 0}
+@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band bands" id="bands">
+  <div class="in">
+    <h2>No phone. No app. No account. Just two bands.</h2>
+    <div class="duo">
+      <div><div class="show" role="img" aria-label="Drawing of the dark Parent Band beside the Child Band.">
+        <svg viewBox="-28 -58 56 116"><use href="#parentBody" x="-32" y="-58" width="64" height="116"/><circle r="16.500" fill="#1B1730"/><circle r="14.900" fill="none" stroke="#2FE09A" stroke-width="2.400"/><circle r="12.200" fill="#565072"/><circle r="10.400" fill="#474160"/><path d="M-7.500-4A8.500 8.500 0 0 1 2-8.200" fill="none" stroke="#8C86AB" stroke-width="1.100" stroke-linecap="round"/></svg>
+        <svg viewBox="-28 -58 56 116"><use href="#childBody" x="-32" y="-58" width="64" height="116"/><g id="face2"></g></svg>
+        <p>Drawings of the design, not photos</p></div>
+        <div class="cols" id="cols" role="group" aria-label="Child Band colour"></div></div>
+      <dl>
+        <div><dt>They talk straight to each other</dt><dd>A direct radio link between your two bands. No router, no internet, no data plan.</dd></div>
+        <div><dt>Nothing about your child goes online</dt><dd>No location, no recording and no cloud. The bands store no data about your child.</dd></div>
+        <div><dt>Made for being near</dt><dd>The same home, school or park. We expect around 50 to 60 metres with our current Wi-Fi prototype board, and less through walls or in a crowd. That is an estimate. We will publish the measured range once we have tested it.</dd></div>
+        <div><dt>Targets we are building towards</dt><dd>Two to three days on a charge, and fine with splashes and handwashing. Neither has been tested yet.</dd></div>
+      </dl>
+    </div>
+    <div class="fix" id="fix"><div><h3>Made to be fixed</h3><p>Four screws hold it shut, not glue. When a battery wears out, you change the battery and keep the band.</p><p><small>A simplified drawing of the current design. The parts may change as we build.</small></p></div>
+      <svg id="boom" viewBox="0 0 640 640" role="img" aria-label="Drawing of the Child Band taken apart: case, screen, board and radio, battery, buzz motor, and a back held by four screws."></svg></div>
+  </div>
+</section>
 
-    <section id="signals">
-      <div class="sec-head">
-        <h2 data-i18n="v.h2">Five signals, each one different</h2>
-        <p data-i18n="v.p">Each signal has its own buzz rhythm and its own screen, so it can be told apart by feel and by sight. Whether children find them easy to learn is what the pilot will test.</p>
-      </div>
-      <div class="vocab">
-        <div class="vc">
-          <div class="scr t-ping" aria-hidden="true"><div class="inner" data-ico="eye"><span class="w">LOOK</span></div></div>
-          <h3 data-i18n="v.ping">Ping</h3>
-          <div class="rhythm" aria-hidden="true" style="--cyc:2.4s"><i style="--w:18px;--k:0"></i></div>
-          <p data-i18n="v.ping.d">One short buzz.</p>
-          <span class="how" data-i18n="v.ping.h">Parent: tap</span>
-        </div>
-        <div class="vc">
-          <div class="scr t-action" aria-hidden="true"><div class="inner" data-ico="dinner"><span class="w">DINNER</span></div></div>
-          <h3 data-i18n="v.action">Action</h3>
-          <div class="rhythm" aria-hidden="true" style="--cyc:2.4s"><i style="--w:18px;--k:0"></i><i style="--w:18px;--k:1"></i></div>
-          <p data-i18n="v.action.d">Two short buzzes. DINNER at home, WAIT outdoors.</p>
-          <span class="how" data-i18n="v.action.h">Parent: hold half a second</span>
-        </div>
-        <div class="vc">
-          <div class="scr t-urgent" aria-hidden="true"><div class="inner" data-ico="come"><span class="w">COME NOW</span></div></div>
-          <h3 data-i18n="v.urgent">Urgent</h3>
-          <div class="rhythm" aria-hidden="true" style="--cyc:3s"><i style="--w:38px;--k:0"></i><i style="--w:38px;--k:1"></i><i style="--w:38px;--k:2"></i></div>
-          <p data-i18n="v.urgent.d">Three long buzzes, repeated every 2.5 seconds until Got it. COME NOW or STOP.</p>
-          <span class="how" data-i18n="v.urgent.h">Parent: hold past 1 second</span>
-        </div>
-        <div class="vc">
-          <div class="scr t-ok" aria-hidden="true"><div class="inner" data-ico="check"><span class="w">GOT IT</span></div></div>
-          <h3 data-i18n="v.gotit">Got it</h3>
-          <div class="rhythm" aria-hidden="true"><span class="ringsw" style="--c:var(--ok)"></span></div>
-          <p data-i18n="v.gotit.d">The child confirms. The Parent ring turns green.</p>
-          <span class="how" data-i18n="v.gotit.h">Child: tap</span>
-        </div>
-        <div class="vc">
-          <div class="scr t-sos" aria-hidden="true"><div class="inner" data-ico="sos"><span class="w">SOS</span></div></div>
-          <h3 data-i18n="v.sos">SOS</h3>
-          <div class="rhythm" aria-hidden="true"><span class="ringsw blink" style="--c:var(--crit)"></span></div>
-          <p data-i18n="v.sos.d">The Parent ring flashes red until the parent taps. It reaches the Parent Band only.</p>
-          <span class="how" data-i18n="v.sos.h">Child: hold 1 second</span>
-        </div>
-      </div>
-    </section>
+<style>
+.why{background:var(--sun)}.why .fam{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(4px,1.2vw,18px);margin:clamp(36px,5vw,64px) 0}
+.why .fam svg{width:100%;height:auto;display:block}.why .txt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,4vw,64px)}
+.why h2{max-width:15em}.why .txt>p:first-child{font-size:clamp(19px,1.7vw,23px)}.why .txt b{display:block;font:800 clamp(34px,3.6vw,48px)/1.05 Gabarito,sans-serif;letter-spacing:-.02em;margin-bottom:6px}
+.why small{display:block;font-size:15px;margin-top:36px;line-height:1.5}
+.moving .fam svg{opacity:.16;transform:translateY(10px);transition:opacity .35s,transform .45s cubic-bezier(.2,1.6,.5,1);transition-delay:calc(var(--i)*130ms)}.moving .fam.on svg{opacity:1;transform:none}
+@media(max-width:760px){.why .fam{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.why .txt{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band why">
+  <div class="in">
+    <h2>More than nine in ten deaf children are born to hearing parents.</h2>
+    <div class="fam" id="fam" role="img" aria-label="Ten parent and child pairs. Nine are coloured in to show hearing parents."></div>
+    <div class="txt">
+      <p>Many of those parents are finding a new way to talk while their child is growing up. linki is not a language and will never replace one. It is a small signal that gets you both looking at each other, so the conversation can start.</p>
+      <p><b>95.1 million</b>children aged 5 to 19 live with hearing loss.</p>
+      <p><b>Nearly 80%</b>of people with disabling hearing loss live in low- and middle-income countries. So we are designing linki to be low-cost and to need no phone.</p>
+    </div>
+    <small>Sources: <a href="https://www.ndcs.org.uk/about-us/news-and-media/deaf-statistics" target="_blank" rel="noopener">National Deaf Children's Society</a>, citing a 2004 study of US children, and the <a href="https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss" target="_blank" rel="noopener">World Health Organization fact sheet</a>, March 2026.</small>
+  </div>
+</section>
 
-    <section id="how">
-      <div class="sec-head">
-        <h2 data-i18n="how.h2">Nothing between the two bands</h2>
-      </div>
-      <div class="facts">
-        <div class="fact"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 0 1 14 0"/><path d="M8.5 12a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="12.5" r="1.2"/><path d="M12 14v6"/></svg></span><h3 data-i18n="how.1.t">A direct link</h3><p data-i18n="how.1.d">The bands talk to each other by radio. No phone, no app, no router.</p></div>
-        <div class="fact"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a8 3 0 0 0 16 0 8 3 0 0 0-16 0z"/><path d="M4 7v10c0 1.7 3.6 3 8 3s8-1.300 8-3V7"/><path d="M3 3l18 18"/></svg></span><h3 data-i18n="how.2.t">Nothing stored online</h3><p data-i18n="how.2.d">No account and no cloud. No data about your child goes to a server.</p></div>
-        <div class="fact"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg></span><h3 data-i18n="how.3.t">Few words, on purpose</h3><p data-i18n="how.3.d">A small, fixed set of plain words: LOOK, DINNER, WAIT, COME NOW, STOP.</p></div>
-        <div class="fact"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="6" stroke-dasharray="2 3"/><circle cx="12" cy="12" r="10" stroke-dasharray="2 4"/></svg></span><h3 data-i18n="how.4.t">Short range</h3><p data-i18n="how.4.d">Made for the same home, school or park. We will publish the tested range after the pilot.</p></div>
-      </div>
-    </section>
+<style>
+.prog{background:var(--lilac)}.prog .lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 60px;align-items:end}
+.steps{list-style:none;padding:0;margin:clamp(40px,5vw,72px) 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.steps li{position:relative;padding:44px 20px 0 0;font-size:17px;line-height:1.4}.steps li::before{content:"";position:absolute;left:0;right:0;top:12px;border-top:4px dotted var(--ink)}.steps li:last-child::before{right:60%}
+.steps li::after{content:"";position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--lilac);border:4px solid var(--ink)}
+.steps .done::before{border-top-style:solid}.steps .done::after{background:var(--ink)}.steps .now::after{background:var(--coral)}
+.steps b{display:block;font:800 21px/1.2 Gabarito,sans-serif;margin-bottom:4px}
+.open{background:#fff;border-radius:32px;padding:clamp(24px,4vw,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:24px 48px}
+.open ul{margin:0;padding-left:1.1em;columns:2;column-gap:40px}.open li{break-inside:avoid;margin-bottom:10px}.open h3{font-size:clamp(27px,2.600vw,36px)}
+.first{display:grid;grid-template-columns:clamp(46px,8vw,100px) minmax(0,1fr) clamp(166px,28.800vw,360px);gap:clamp(10px,2vw,28px);align-items:center;margin-top:clamp(36px,5vw,64px)}.first svg{width:100%;height:auto;display:block}
+.track{position:relative;height:60px}.track::before{content:"";position:absolute;left:0;right:0;top:28px;border-top:4px dotted var(--ink)}.track b{position:absolute;top:10px;left:0;font:800 clamp(14px,1.500vw,19px)/40px Gabarito,sans-serif;padding:0 14px;border-radius:99px;color:#fff;background:var(--c);white-space:nowrap;opacity:0;transform:translateX(-50%)}
+.first.go .track b{animation:trk 1.100s ease-in-out calc(var(--k)*1.300s + .2s) both}@keyframes trk{0%{left:0;opacity:0}15%,85%{opacity:1}100%{left:100%;opacity:0}}
+.first.go .w{animation:pop .01s linear calc(var(--k)*1.300s + 1.200s) both}@keyframes pop{from{opacity:0}to{opacity:1}}.first .w{font:800 29px Gabarito,sans-serif;fill:#fff}
+@media(max-width:860px){.prog .lead,.open{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.steps li{padding:0 0 26px 46px}.steps li::before,.steps li:last-child::before{left:12px;right:auto;top:0;bottom:0;border-top:0;border-left:4px dotted var(--ink)}.steps li:last-child::before{display:none}.steps .done::before{border-left-style:solid}}
+@media(max-width:560px){.open ul{columns:1}}
+</style>
+<section class="band prog" id="progress">
+  <div class="in">
+    <div class="lead"><h2>On 20 November, the first message got through.</h2><p>Two circuit boards on a table, and one button. LOOK arrived on the other side. Then DINNER. Then COME NOW. The words showed up on a computer, because the band did not have its screen yet. Next we make it fit a wrist.</p></div>
+    <div class="first" id="first" role="img" aria-label="Drawing of LOOK, DINNER and COME NOW going from one circuit board to another and showing on a laptop.">
+      <svg viewBox="0 0 100 200"><g transform="translate(0 0)"><rect x="4" y="14" width="92" height="172" rx="9" fill="#231942"/><rect x="24" y="24" width="52" height="60" rx="4" fill="#C9C4DA"/><path d="M32 34H68M32 34V44H40V38H48V44H56V38H64V44" fill="none" stroke="#6F6A8C" stroke-width="3"/><path d="M12 26V176M88 26V176" stroke="#FFD84D" stroke-width="6" stroke-dasharray="5 6"/><rect x="36" y="168" width="28" height="22" rx="4" fill="#A6A0BD"/><circle cx="33" cy="140" r="7" fill="#fff"/><circle cx="67" cy="140" r="7" fill="#fff"/><circle cx="50" cy="110" r="5" fill="#FF5A45"/></g></svg>
+      <div class="track"><b style="--k:0;--c:#2F6BFF">LOOK</b><b style="--k:1;--c:#8A5B00">DINNER</b><b style="--k:2;--c:#C43F12">COME NOW</b></div>
+      <svg viewBox="0 0 360 200"><g transform="translate(0 0)"><rect x="4" y="14" width="92" height="172" rx="9" fill="#231942"/><rect x="24" y="24" width="52" height="60" rx="4" fill="#C9C4DA"/><path d="M32 34H68M32 34V44H40V38H48V44H56V38H64V44" fill="none" stroke="#6F6A8C" stroke-width="3"/><path d="M12 26V176M88 26V176" stroke="#FFD84D" stroke-width="6" stroke-dasharray="5 6"/><rect x="36" y="168" width="28" height="22" rx="4" fill="#A6A0BD"/><circle cx="33" cy="140" r="7" fill="#fff"/><circle cx="67" cy="140" r="7" fill="#fff"/><circle cx="50" cy="110" r="5" fill="#FF5A45"/></g><path d="M50 190V196H128" fill="none" stroke="#231942" stroke-width="4"/><rect x="138" y="28" width="206" height="140" rx="12" fill="#231942"/><rect x="148" y="38" width="186" height="120" rx="5" fill="#0C0820"/><path d="M118 172H360L350 190H128Z" fill="#8C73DE"/><text class="w" style="--k:0" x="166" y="74">LOOK</text><text class="w" style="--k:1" x="166" y="108">DINNER</text><text class="w" style="--k:2" x="166" y="142">COME NOW</text></svg>
+    </div>
+    <ol class="steps">
+      <li class="done"><b>Designed</b>Both bands, the signals and the firmware.</li>
+      <li class="done"><b>First message</b>Two real boards, linked by radio. November 2026.</li>
+      <li class="now"><b>Now: wrist size</b>Building a pair you can wear, with the screen, buzz and light inside.</li>
+      <li><b>Then: hard tests</b>Range, battery, water, drops, and taps by accident.</li>
+      <li><b>Then: the pilot</b>20 kits, about 10 families and one school, for four weeks.</li>
+    </ol>
+    <div class="open"><h3>What we do not know yet</h3><ul>
+      <li>Whether the signal really reaches 50 to 60 metres, and how much walls and crowds shorten it</li><li>How long the battery lasts</li><li>How it copes with water, drops and knocks</li><li>How the strap fits a small wrist</li><li>How often a pocket or a sleeping arm presses the button</li><li>Whether children find the words and icons easy to understand</li></ul></div>
+  </div>
+</section>
 
-    <section id="concept">
-      <div class="sec-head">
-        <h2 data-i18n="c.h2">What it is meant to look like</h2>
-        <p data-i18n="c.p">Drawn from the V1 design, not photographed. It is a drawing of the plan, not a picture of a working unit. Photos of real prototypes will replace it as each kit is built.</p>
-      </div>
-      <div class="show" role="img" aria-label="Drawing of the V1 Parent Band and the Child Band in five colours"><div class="it"><div class="band parent"><div class="strap up"></div><div class="body"><div class="led"></div><span class="pbtn" aria-hidden="true"></span><span class="wm">linki</span></div><div class="strap down"></div></div><span class="cap" data-i18n="band.parent">Parent Band</span></div><div class="it"><div class="band child" style="--band:#2A2E40"><div class="strap up"></div><div class="body"><div class="screen t-ping" aria-hidden="true"><div class="inner" data-ico="eye"><span class="w">LOOK</span></div></div><span class="cbtn static"></span></div><div class="strap down"></div></div><span class="cap" data-i18n="c.col.0">Midnight</span></div><div class="it"><div class="band child" style="--band:#E6D5B8"><div class="strap up"></div><div class="body"><div class="screen t-action" aria-hidden="true"><div class="inner" data-ico="dinner"><span class="w">DINNER</span></div></div><span class="cbtn static"></span></div><div class="strap down"></div></div><span class="cap" data-i18n="c.col.1">Sand</span></div><div class="it"><div class="band child" style="--band:#A99BFF"><div class="strap up"></div><div class="body"><div class="screen t-ok" aria-hidden="true"><div class="inner" data-ico="check"><span class="w">GOT IT</span></div></div><span class="cbtn static"></span></div><div class="strap down"></div></div><span class="cap" data-i18n="c.col.2">Lavender</span></div><div class="it"><div class="band child" style="--band:#9FE0BC"><div class="strap up"></div><div class="body"><div class="screen t-ping" aria-hidden="true"><div class="inner" data-ico="eye"><span class="w">LOOK</span></div></div><span class="cbtn static"></span></div><div class="strap down"></div></div><span class="cap" data-i18n="c.col.3">Mint</span></div><div class="it"><div class="band child" style="--band:#86B6E2"><div class="strap up"></div><div class="body"><div class="screen t-action" aria-hidden="true"><div class="inner" data-ico="wait"><span class="w">WAIT</span></div></div><span class="cbtn static"></span></div><div class="strap down"></div></div><span class="cap" data-i18n="c.col.4">Sky</span></div></div>
-      <p class="show-note" data-i18n="c.p2">Final shapes, colours and materials may change after the pilot.</p>
-    </section>
+<style>
+.sch{background:var(--violet);color:#fff}.sch .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:center}
+.sch p{font-size:clamp(18px,1.500vw,21px);margin-top:22px}.sch ul{margin:26px 0 32px;padding:0;list-style:none;display:grid;gap:14px}.sch li{padding-left:38px;position:relative}
+.sch li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--sun)}.sch .row{display:flex;flex-wrap:wrap;gap:12px}
+.sch .pic{width:100%;height:auto;display:block;border-radius:40px}.sch .adv{margin-top:clamp(48px,6vw,80px);background:var(--ink);border-radius:32px;padding:clamp(26px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.6fr) auto;gap:24px 48px;align-items:center}
+.sch .adv p{margin-top:12px}.sch .adv h3{font-size:clamp(27px,2.800vw,38px)}
+@media(max-width:860px){.sch .g,.sch .adv{grid-template-columns:minmax(0,1fr)}.sch .adv .btn{justify-self:start}}
+</style>
+<section class="band sch dark" id="schools">
+  <div class="in">
+    <div class="g">
+      <div><h2>For schools and associations</h2>
+        <p>We are looking for one school with Deaf or hard-of-hearing pupils to try linki in classrooms, corridors and the playground.</p>
+        <ul><li>Kits are lent to you free for four weeks, under a written agreement.</li><li>Children take part only with their parents' written consent.</li><li>We publish how we choose the school before we choose it.</li><li>We publish the results, good or bad.</li></ul>
+        <div class="row"><a class="btn sun" href="#join" data-role="school">Talk to us about your school</a></div></div>
+      <svg class="pic" viewBox="0 0 560 460" aria-hidden="true">
+        <rect width="560" height="460" fill="#CDBBFF"/><path d="M0 330H560V460H0Z" fill="#FFB79A"/><path d="M0 330H560V344H0Z" fill="#E98F6E"/>
+        <rect x="52" y="52" width="280" height="170" rx="10" fill="#2D6B5A"/><rect x="52" y="52" width="280" height="170" rx="10" fill="none" stroke="#fff" stroke-width="9"/><path d="M92 158Q150 80 206 158" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="1 13" stroke-linecap="round"/><circle cx="90" cy="164" r="11" fill="#FFD84D"/><circle cx="208" cy="164" r="11" fill="#FF5A45"/>
+        <path d="M398 52H514V222H398Z" fill="#FFE9A6"/><path d="M398 52H514V222H398ZM456 52V222M398 137H514" fill="none" stroke="#fff" stroke-width="9"/>
+        <g><path d="M396 460V322Q398 256 446 256T500 322V460Z" fill="#231942"/><path d="M414 288L350 250" stroke="#372A63" stroke-width="30" stroke-linecap="round"/><path d="M356 239L345 259" stroke="#07050F" stroke-width="11"/><circle cx="332" cy="238" r="14" fill="#8A5232"/><path d="M322 230L306 214M331 226L324 206" stroke="#8A5232" stroke-width="8" stroke-linecap="round"/><circle cx="448" cy="206" r="40" fill="#8A5232"/><path d="M406 208Q404 158 450 158T494 214Q492 190 462 182Q428 182 406 208Z" fill="#231942"/><circle cx="436" cy="208" r="4.500" fill="#231942"/><circle cx="462" cy="208" r="4.500" fill="#231942"/><path d="M438 222Q450 234 462 222" fill="none" stroke="#231942" stroke-width="4" stroke-linecap="round"/></g>
+        <g><path d="M62 460V378Q64 330 106 330T150 378V460Z" fill="#FFD84D"/><circle cx="106" cy="292" r="40" fill="#2B1B3A"/></g>
+        <g><path d="M196 460V384Q198 336 240 336T284 384V460Z" fill="#FF5A45"/><path d="M268 366L304 308" stroke="#FF6F5B" stroke-width="25" stroke-linecap="round"/><path d="M297 300L315 311" stroke="#9FE0BC" stroke-width="14"/><circle cx="315" cy="288" r="12" fill="#D79A6B"/><circle cx="240" cy="298" r="40" fill="#6B3B22"/><path d="M206 316Q240 346 274 316V334Q240 356 206 334Z" fill="#6B3B22"/></g>
+      </svg>
+    </div>
+    <div class="adv"><div><h3>Are you Deaf or hard of hearing? We need you first.</h3><p>We do not have a Deaf-led advisory group yet, and we want one before any child wears a band. Tell us what we have got wrong.</p></div><a class="btn sun" href="#join" data-role="deaf">Advise us</a></div>
+  </div>
+</section>
 
-    <section id="build">
-      <div class="sec-head">
-        <h2 data-i18n="b.h2">Build log</h2>
-        <p data-i18n="b.p">What is done, what is next, and what has not started. We update this as things happen.</p>
-      </div>
-      <ul class="log" id="logList"></ul>
-    </section>
+<style>
+.join{background:var(--peach)}.join .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:start}
+.join .l p{margin-top:22px;font-size:clamp(18px,1.500vw,21px)}
+form{background:#fff;border-radius:36px;padding:clamp(22px,3.500vw,46px);display:grid;gap:20px}
+fieldset{border:0;padding:0;margin:0}legend,label.f{font-weight:600;font-size:17px}legend{padding:0;margin-bottom:10px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.roles label{position:relative;cursor:pointer}.roles input{position:absolute;opacity:0;inset:0}.roles span{display:flex;align-items:center;min-height:56px;padding:8px 16px;border-radius:16px;background:var(--mist);font-weight:600;font-size:16.500px;line-height:1.2;border:2px solid transparent;height:100%}
+.roles input:checked+span{background:var(--ink);color:#fff}.roles input:focus-visible+span{outline:4px solid var(--violet);outline-offset:2px}
+label.f{display:grid;gap:7px;align-content:end}.f input,.f select{font-size:18px;font-family:inherit;width:100%;min-height:52px;padding:10px 14px;border:2px solid #8B81A8;border-radius:14px;background:#fff;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}label.ck{display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:16.500px;line-height:1.4}.ck input{width:26px;height:26px;margin:0;accent-color:var(--violet)}
+.help{font-size:16px}[hidden]{display:none!important}#st{font-weight:600;min-height:1.5em}#st.bad{color:#B3261E}
+@media(max-width:860px){.join .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band join" id="join">
+  <div class="in">
+    <div class="l"><h2>Help us find out if it works.</h2>
+      <p>The first 20 kits go to about ten families and one school, for four weeks. It is free, and you give the kit back at the end.</p>
+      <p>Not ready for that? Choose “Keep me posted” and we will write when there is something real to show you.</p></div>
+    <form id="form" novalidate>
+      <fieldset><legend>I am</legend><div class="roles">
+        <label><input type="radio" name="role" id="r-parent" value="parent" checked><span>A parent or carer</span></label>
+        <label><input type="radio" name="role" id="r-school" value="school"><span>A school or association</span></label>
+        <label><input type="radio" name="role" id="r-deaf" value="deaf"><span>A Deaf or hard-of-hearing adult</span></label>
+        <label><input type="radio" name="role" id="r-news" value="news"><span>Just curious. Keep me posted</span></label></div></fieldset>
+      <div class="two"><label class="f">Your name<input id="fName" autocomplete="name" required></label><label class="f">Email<input id="fEmail" type="email" autocomplete="email" required></label></div>
+      <label class="f" data-for="school">School or association<input id="fOrg" autocomplete="organization"></label>
+      <div class="two" data-for="parent school deaf"><label class="f">City and country<input id="fCity"></label><label class="f">Phone or WhatsApp, optional<input id="fPhone" type="tel" autocomplete="tel"></label></div>
+      <div data-for="parent"><div class="two"><label class="f">Your child's age<select id="fAge"><option>Prefer to say later</option><option>Under 6</option><option>6 to 9</option><option>10 to 13</option><option>14 and over</option></select></label>
+        <label class="f">How do you mainly talk together?<select id="fComm"><option>Prefer to say later</option><option>Sign language</option><option>Spoken language</option><option>Both</option><option>Other</option></select></label></div><p class="help" style="margin-top:10px">Please do not write your child's name.</p></div>
+      <label class="ck"><input type="checkbox" id="fOk" required><span>linki can contact me about this. My details are used for that and nothing else.</span></label>
+      <button class="btn" id="send">Apply for the pilot</button>
+      <p id="st" role="status"></p>
+    </form>
+  </div>
+</section>
 
-    <section id="know">
-      <div class="sec-head">
-        <h2 data-i18n="k.h2">What we know, and what we don't yet</h2>
-      </div>
-      <div class="know">
-        <div>
-          <h3><span class="chip done" data-i18n="k.yes">Checked so far</span><span class="hint" data-i18n="k.yes.n">in software only</span></h3>
-          <ul id="knowYes"></ul>
-        </div>
-        <div>
-          <h3><span class="chip planned" data-i18n="k.no">Not tested yet</span></h3>
-          <ul id="knowNo"></ul>
-        </div>
-      </div>
-    </section>
+<style>
+.faq{background:#fff}.faq .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:36px clamp(36px,6vw,96px)}
+details{border-bottom:2px solid var(--ink)}summary{font:700 clamp(21px,1.900vw,26px)/1.2 Gabarito,sans-serif;padding:22px 44px 22px 0;cursor:pointer;list-style:none;position:relative}summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border:solid var(--ink);border-width:0 3px 3px 0;transform:translateY(-70%) rotate(45deg)}details[open] summary::after{transform:translateY(-20%) rotate(225deg)}details p{padding-bottom:24px}
+footer{background:var(--ink);color:#fff;padding:clamp(60px,8vw,110px) var(--gut) 40px}footer .mark{font-size:clamp(120px,27vw,400px);line-height:.95;color:var(--lilac);display:block;text-align:center;padding-top:.16em;letter-spacing:-.03em}
+footer .e{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 60px;font-size:16.500px;margin-top:36px}footer ul{list-style:none;margin:0;padding:0;columns:2}footer li a{display:inline-block;padding:8px 0}
+@media(max-width:760px){.faq .in,footer .e{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band faq" id="faq">
+  <div class="in"><h2>Questions</h2><div>
+    <details open><summary>Who is it for?</summary><p>Deaf and hard-of-hearing children who do not have a phone, and their parents. In the pilot we will agree the right age with each family.</p></details>
+    <details><summary>Does it replace sign language or hearing aids?</summary><p>No. linki is a handful of simple signals. It is not a language, it is not a hearing aid and it is not a medical device.</p></details>
+    <details><summary>What happens if my child is out of range?</summary><p>The message does not arrive. If an urgent message gets no answer, your ring blinks slowly in amber, so you know they may not have seen it.</p></details>
+    <details><summary>Who does SOS reach?</summary><p>Only the paired Parent Band, only within radio range, and only if both bands are charged. linki does not call anyone. It does not replace watching your child, or the emergency services.</p></details>
+    <details><summary>What does it cost?</summary><p>The pilot is free. We have not set a price. We will not sell linki until the pilot results are in and it has been certified.</p></details>
+    <details><summary>What do you do with my details?</summary><p>The form sends what you type to a Google Form that we read. We use it to contact you and for nothing else.</p></details>
+    <details><summary>Will your videos be accessible?</summary><p>Every video will have captions. Any video with speech will also have sign-language interpretation.</p></details>
+  </div></div>
+</section>
+</main>
 
-    <section id="limits">
-      <div class="sec-head">
-        <h2 data-i18n="l.h2">Limits, plainly</h2>
-      </div>
-      <div class="limbox"><ul class="limits" id="limitList"></ul></div>
-    </section>
-
-    <section id="join" style="padding-bottom:24px">
-      <div class="join">
-        <div>
-          <h2 data-i18n="join.h2">The pilot</h2>
-          <p class="lead" data-i18n="join.p">20 kits go to about 10 families and one school for four weeks. It is free, and you return the kit afterwards. We will publish the results, good or bad, and how we will choose, before we choose.</p>
-          <div class="counter" aria-label="Pilot progress">
-            <div><div class="n" id="cKits">0 / 20</div><div class="l" data-i18n="p.kits">Kits placed</div></div>
-            <div><div class="n" id="cFam">0 / 10</div><div class="l" data-i18n="p.fam">Families chosen</div></div>
-            <div><div class="n" id="cSch">0 / 1</div><div class="l" data-i18n="p.sch">School chosen</div></div>
-          </div>
-          <span data-isl="pilot"></span>
-        </div>
-        <form id="joinForm" novalidate>
-          <label><span data-i18n="f.role">I am</span>
-            <select id="fRole" required>
-              <option value="parent" data-i18n="f.role.parent">A parent or carer</option>
-              <option value="deaf" data-i18n="f.role.deaf">A Deaf or hard-of-hearing adult</option>
-              <option value="school" data-i18n="f.role.school">A school or association</option>
-              <option value="other" data-i18n="f.role.other">Someone else</option>
-            </select>
-          </label>
-          <label><span data-i18n="f.name">Name</span><input id="fName" type="text" autocomplete="name" required></label>
-          <label><span data-i18n="f.email">Email</span><input id="fEmail" type="email" autocomplete="email" required></label>
-          <label><span data-i18n="f.phone">Phone or WhatsApp, optional</span><input id="fPhone" type="tel" autocomplete="tel" inputmode="tel"></label>
-          <label><span data-i18n="f.city">City and country</span><input id="fCity" type="text" autocomplete="address-level2"></label>
-          <label><span data-i18n="f.org">School or association, if that is you</span><input id="fOrg" type="text"></label>
-          <label><span data-i18n="f.age">Your child's age</span>
-            <select id="fAge">
-              <option value="na" data-i18n="f.age.na">Not applicable</option>
-              <option value="u6" data-i18n="f.age.u6">Under 6</option>
-              <option value="6-9" data-i18n="f.age.69">6 to 9</option>
-              <option value="10-13" data-i18n="f.age.1013">10 to 13</option>
-              <option value="14+" data-i18n="f.age.14">14 and over</option>
-            </select>
-          </label>
-          <label><span data-i18n="f.comm">How does your child mainly communicate?</span>
-            <select id="fComm">
-              <option value="na" data-i18n="f.age.na">Not applicable</option>
-              <option value="isl" data-i18n="f.comm.isl">Sign language</option>
-              <option value="spoken" data-i18n="f.comm.sp">Spoken language</option>
-              <option value="both" data-i18n="f.comm.both">Both</option>
-              <option value="other" data-i18n="f.comm.other">Other</option>
-            </select>
-            <span class="hint" data-i18n="f.note">Please do not enter your child's name.</span>
-          </label>
-          <label class="check"><input id="fOk" type="checkbox" required><span data-i18n="f.ok">I agree to be contacted about the pilot. My details are used for that and nothing else.</span></label>
-          <button class="btn" type="submit" data-i18n="join.btn">Apply for the pilot</button>
-          <p class="status" id="formStatus" role="status"></p>
-        </form>
-      </div>
-    </section>
-
-    <section id="need">
-      <div class="sec-head">
-        <h2 data-i18n="n.h2">Who we still need</h2>
-        <p data-i18n="n.p">We have no Deaf-led advisory group yet, and we want one before any child wears a band.</p>
-      </div>
-      <ul class="need">
-        <li data-i18n="n.1">A Deaf-led advisor or association</li>
-        <li data-i18n="n.2">A pilot school</li>
-        <li data-i18n="n.3">A sign-language reviewer for every video</li>
-        <li data-i18n="n.4">A lawyer or lab for certification advice</li>
-      </ul>
-    </section>
-
-    <section id="faq">
-      <div class="sec-head"><h2 data-i18n="q.h2">Questions</h2></div>
-      <div class="faq" id="faqList"></div>
-    </section>
-  </main>
-
-  <footer>
-    <span data-i18n="foot.1">linki Pilot Edition, V1. A hand-built prototype. Not yet certified, and not for sale.</span>
-    <span data-i18n="foot.2">Instagram and YouTube open on 3 December.</span>
-    <div class="bigmark" aria-hidden="true">linki</div>
-  </footer>
-</div>
+<footer class="dark">
+  <div class="in">
+    <span class="mark" aria-hidden="true">l<b>ınkı<svg viewBox="0 0 100 34" preserveAspectRatio="none"><path d="M9 26Q50-22 91 26" fill="none" stroke="currentColor" stroke-width="6" vector-effect="non-scaling-stroke"/></svg></b></span>
+    <div class="e"><p>linki is a hand-built V1 prototype. It is not certified, not a medical device and not for sale. It does not replace supervision or emergency services.</p>
+    <ul><li><a href="#try">How it works</a></li><li><a href="#bands">The bands</a></li><li><a href="#progress">Where we are</a></li><li><a href="#schools">For schools</a></li><li><a href="#join">Apply for the pilot</a></li><li><a href="#faq">Questions</a></li></ul></div>
+  </div>
+</footer>
 
 <script>
-(function(){
-  'use strict';
-  var $ = function(id){ return document.getElementById(id); };
-  var now = function(){ return performance.now(); };
+{
+const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
-  /* ============ things you edit as the project moves ============ */
-  var PILOT = { kits:0, kitsOf:20, families:0, familiesOf:10, school:0, schoolOf:1 };      // update by hand; never inflate
-  var ISL   = { hero:'', gestures:'', pilot:'' };                                           // YouTube video IDs of the sign-language versions
-  /* Google Form that collects pilot applications (responses go to its linked Sheet).
-     The form uses Google's contact template: Name, Email, Address, Phone number, Comments. */
-  var GFORM = {
-    action: 'https://docs.google.com/forms/d/e/1FAIpQLSe8EXA9UnQ1BXI94bwh-mAnjPfp9a4hjb0Hhp8E3rUhfbHifA/formResponse',
-    fields: { name:'entry.2005620554', email:'entry.1045781291', address:'entry.1065046570', phone:'entry.1166974658', comments:'entry.839337160' }
-  };
+/* ---------- Google Form that collects applications ---------- */
+const GFORM={action:'https://docs.google.com/forms/d/e/1FAIpQLSe8EXA9UnQ1BXI94bwh-mAnjPfp9a4hjb0Hhp8E3rUhfbHifA/formResponse',
+  role:'entry.2005620554',name:'entry.1045781291',email:'entry.1065046570',city:'entry.1166974658',org:'entry.839337160'};
 
-  var K = { COME:400, STOP:1100, DT:400, GRACE:300, DEB:40, REPEAT:2500, ACK:10000, LAT:70 };
-  var ARC = 289;
+/* ---------- hero: press, buzz, turn around ---------- */
+const kid=$('kid'),hb=$('heroBtn'),hs=$('heroSay'),arc=$('arc'),hero=document.querySelector('.hero');
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),ez=x=>x*x*(3-2*x),mix=(a,b,q)=>a+(b-a)*q;
+const flat=calm||innerHeight<520;if(!flat)document.documentElement.classList.add('moving');
+const hop=()=>{const m=$('mark');m.classList.remove('hop');void m.offsetWidth;m.classList.add('hop')};
+let G={},T0=0,run=0;
+const setArc=(x1,y1,x2,y2)=>{const d=Math.max(60,(x2-x1)*.16);arc.children[0].setAttribute('d',`M${x1} ${y1}Q${(x1+x2)/2+d*.4} ${Math.min(y1,y2)-d*.55} ${x2} ${y2}`)};
+const dotAt=q=>{const p=arc.children[0],dot=arc.children[1];if(q<=0||q>=1){dot.setAttribute('r',0);return}const pt=p.getPointAtLength(p.getTotalLength()*q);dot.setAttribute('r',9);dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y)};
+const kidSet=c=>{if(kid.dataset.s===c)return;const was=kid.dataset.s||'';kid.dataset.s=c;const turn=was.includes('front')!==c.includes('front');kid.classList.remove('buzz','front','lit','turn');
+  if(turn&&!calm){kid.classList.add('turn');setTimeout(()=>{if(kid.dataset.s===c){kid.classList.remove('turn','front');if(c)kid.classList.add(...c.split(' '))}},130);if(was.includes('front'))kid.classList.add('front')}else if(c)kid.classList.add(...c.split(' '))};
+const measure=()=>{const h=hero.getBoundingClientRect(),k=kid.getBoundingClientRect(),b=hb.getBoundingClientRect(),o=$('house').style.transform;$('house').style.transform='none';const q=$('house').getBoundingClientRect();$('house').style.transform=o;
+  const pt=$('press').style.transform;$('press').style.transform='none';const bb=hb.getBoundingClientRect();$('press').style.transform=pt;
+  G={W:h.width,H:h.height,kx:k.left-h.left,ky:k.top-h.top,kw:k.width,kh:k.height,U:k.width/240,hx:q.left-h.left,hy:q.top-h.top,hw:q.width,hh:q.height,bx:bb.left-h.left+bb.width/2,by:bb.top-h.top+4,small:h.width<=900};
+  $('mum').style.width=240*G.U+'px';$('mum').style.height=500*G.U+'px';$('mum').style.transformOrigin=`${120*G.U}px ${492*G.U}px`};
+$('shout').innerHTML=[..."Dinner's ready!"].map(c=>`<span>${c}</span>`).join('');const LT=all('#shout span');let LX=[];
+const letters=()=>{let x=0;LX=LT.map(e=>{const v=x;x+=e.textContent===' '?parseFloat(getComputedStyle(e).fontSize)*.26:e.offsetWidth;return v});LX.push(x)};
 
-  /* ============ copy ============ */
-  var HI = {
-    'calm':'कम हलचल','nav.join':'पायलट के लिए आवेदन करें',
-    'strip':'V1 पायलट संस्करण। हाथ से बना प्रोटोटाइप। प्रमाणित नहीं। बिक्री के लिए नहीं।',
-    'hero.h1':'आपकी कलाई पर एक टैप। उनकी कलाई पर एक कंपन।',
-    'hero.sub':'linki बधिर और कम सुनने वाले बच्चों और उनके माता-पिता के लिए फ़ोन के बिना चलने वाले दो कलाई-बैंड हैं। दोनों बैंड सीधे आपस में बात करते हैं।',
-    'hero.build':'देखें क्या बन चुका है',
-    'hero.isl':'हमारे हर वीडियो में कैप्शन होंगे। जिस वीडियो में बोलना है, उसमें सांकेतिक भाषा का अनुवाद भी होगा।',
-    'stage.title':'V1 फ़र्मवेयर का वेबसाइट सिमुलेशन','stage.sim':'बटनों को दबाकर रखें। यह वीडियो नहीं है और असली यूनिट भी नहीं।',
-    'reset':'रीसेट','band.parent':'पैरेंट बैंड','band.parent.d':'एक बटन, लाइट रिंग, स्क्रीन नहीं',
-    'band.child':'चाइल्ड बैंड','band.child.d':'स्क्रीन, कंपन, एक बटन',
-    'link.label':'सीधा रेडियो लिंक: न फ़ोन, न राउटर, न इंटरनेट','wave.label':'कंपन',
-    'colour.label':'चाइल्ड बैंड का रंग','live.title':'अभी क्या हुआ',
-    'g.h2':'दो बटन, छह जेस्चर','g.p':'हर पंक्ति वह एक बात है जो बटन कह सकता है। “दिखाओ” दबाएँ, या सिमुलेटर के असली बटन आज़माएँ। आप ऐसा करेंगे तो पंक्ति जल उठेगी।',
-    'who.parent':'पैरेंट बैंड','who.child':'चाइल्ड बैंड','g.play':'दिखाओ',
-    'g.tap.t':'टैप','g.tap.d':'पिंग। बच्चे को एक छोटा कंपन महसूस होता है और LOOK दिखता है।',
-    'g.hold.t':'आधा सेकंड दबाएँ','g.hold.d':'एक्शन। घर में DINNER, बाहर WAIT दिखता है।',
-    'g.long.t':'1 सेकंड से ज़्यादा दबाएँ','g.long.d':'अर्जेंट। घर में COME NOW, बाहर STOP। जब तक बच्चा Got it न दबाए, हर 2.5 सेकंड में फिर कंपन होता है।',
-    'g.double.t':'डबल टैप','g.double.d':'होम और आउटडोर के बीच बदलें। रास्ते में दो पिंग जाते हैं।',
-    'g.ctap.t':'टैप','g.ctap.d':'Got it। अर्जेंट संदेश की पुष्टि। पैरेंट रिंग हरी हो जाती है।',
-    'g.csos.t':'1 सेकंड दबाएँ','g.csos.d':'SOS। जब तक पैरेंट टैप न करे, पैरेंट रिंग लाल चमकती रहती है।',
-    'v.h2':'पाँच संकेत, हर एक अलग','v.p':'हर संकेत की अपनी कंपन-लय और अपनी स्क्रीन है, ताकि उसे महसूस करके और देखकर पहचाना जा सके। बच्चों के लिए इन्हें सीखना आसान है या नहीं, यह पायलट में जाँचा जाएगा।',
-    'v.ping':'पिंग','v.ping.d':'एक छोटा कंपन।','v.ping.h':'पैरेंट: टैप',
-    'v.action':'एक्शन','v.action.d':'दो छोटे कंपन। घर में DINNER, बाहर WAIT।','v.action.h':'पैरेंट: आधा सेकंड दबाएँ',
-    'v.urgent':'अर्जेंट','v.urgent.d':'तीन लंबे कंपन, Got it तक हर 2.5 सेकंड में दोहराए जाते हैं। COME NOW या STOP।','v.urgent.h':'पैरेंट: 1 सेकंड से ज़्यादा दबाएँ',
-    'v.gotit':'Got it','v.gotit.d':'बच्चा पुष्टि करता है। पैरेंट रिंग हरी हो जाती है।','v.gotit.h':'बच्चा: टैप',
-    'v.sos':'SOS','v.sos.d':'जब तक पैरेंट टैप न करे, पैरेंट रिंग लाल चमकती रहती है। यह सिर्फ़ पैरेंट बैंड तक पहुँचता है।','v.sos.h':'बच्चा: 1 सेकंड दबाएँ',
-    'how.h2':'दोनों बैंड के बीच कुछ नहीं',
-    'how.1.t':'सीधा लिंक','how.1.d':'बैंड आपस में रेडियो से बात करते हैं। न फ़ोन, न ऐप, न राउटर।',
-    'how.2.t':'ऑनलाइन कुछ संग्रहीत नहीं','how.2.d':'न अकाउंट, न क्लाउड। आपके बच्चे का कोई डेटा सर्वर पर नहीं जाता।',
-    'how.3.t':'जानबूझकर कम शब्द','how.3.d':'सरल शब्दों का छोटा, तय सेट: LOOK, DINNER, WAIT, COME NOW, STOP।',
-    'how.4.t':'कम दूरी','how.4.d':'एक ही घर, स्कूल या पार्क के लिए बना है। पायलट के बाद हम जाँची हुई दूरी बताएँगे।',
-    'c.h2':'यह कैसा दिखने वाला है','c.p':'V1 डिज़ाइन से बनाया गया चित्र, तस्वीर नहीं। यह योजना का चित्र है, चालू यूनिट की तस्वीर नहीं। हर किट बनने पर असली प्रोटोटाइप की तस्वीरें इसकी जगह लेंगी।',
-    'c.p2':'पायलट के बाद आकार, रंग और सामग्री बदल सकते हैं।','c.col.0':'मिडनाइट','c.col.1':'रेत','c.col.2':'लैवेंडर','c.col.3':'पुदीना','c.col.4':'आसमानी',
-    'b.h2':'निर्माण लॉग','b.p':'क्या हो चुका है, आगे क्या है, और क्या शुरू नहीं हुआ। जैसे-जैसे काम होगा हम इसे अपडेट करेंगे।',
-    'k.h2':'हम क्या जानते हैं, और क्या अभी नहीं','k.yes':'अब तक जाँचा','k.yes.n':'सिर्फ़ सॉफ़्टवेयर में','k.no':'अभी जाँचा नहीं',
-    'l.h2':'सीमाएँ, साफ़ शब्दों में',
-    'join.h2':'पायलट','join.p':'20 किट लगभग 10 परिवारों और एक स्कूल को चार हफ़्ते के लिए जाएँगे। यह मुफ़्त है, और बाद में आप किट लौटा देते हैं। हम नतीजे, अच्छे हों या बुरे, प्रकाशित करेंगे, और चुनने से पहले बताएँगे कि कैसे चुनेंगे।',
-    'p.kits':'किट दिए गए','p.fam':'चुने गए परिवार','p.sch':'चुना गया स्कूल',
-    'f.role':'मैं हूँ','f.role.parent':'माता-पिता या देखभाल करने वाला','f.role.deaf':'बधिर या कम सुनने वाला वयस्क','f.role.school':'स्कूल या संस्था','f.role.other':'कोई और',
-    'f.name':'नाम','f.email':'ईमेल','f.phone':'फ़ोन या WhatsApp, वैकल्पिक','f.city':'शहर','f.org':'स्कूल या संस्था, यदि आप हैं','f.age':'आपके बच्चे की उम्र',
-    'f.age.na':'लागू नहीं','f.age.u6':'6 से कम','f.age.69':'6 से 9','f.age.1013':'10 से 13','f.age.14':'14 और उससे अधिक',
-    'f.comm':'आपका बच्चा मुख्य रूप से कैसे बात करता है?','f.comm.isl':'भारतीय सांकेतिक भाषा','f.comm.sp':'बोली जाने वाली भाषा','f.comm.both':'दोनों','f.comm.other':'अन्य',
-    'f.note':'कृपया अपने बच्चे का नाम न लिखें।',
-    'f.ok':'मैं पायलट के बारे में संपर्क किए जाने के लिए सहमत हूँ। मेरी जानकारी सिर्फ़ इसी के लिए इस्तेमाल होगी।',
-    'join.btn':'पायलट के लिए आवेदन करें',
-    'n.h2':'हमें अभी किसकी ज़रूरत है','n.p':'हमारे पास अभी बधिर समुदाय के नेतृत्व वाला कोई सलाहकार समूह नहीं है, और किसी बच्चे के बैंड पहनने से पहले हम एक चाहते हैं।',
-    'n.1':'बधिर नेतृत्व वाला सलाहकार या संस्था','n.2':'एक पायलट स्कूल','n.3':'हर वीडियो के लिए एक ISL समीक्षक','n.4':'प्रमाणन की सलाह के लिए वकील या लैब',
-    'q.h2':'सवाल',
-    'foot.1':'linki पायलट संस्करण, V1। हाथ से बना प्रोटोटाइप। अभी प्रमाणित नहीं, और बिक्री के लिए नहीं।',
-    'foot.2':'Instagram और YouTube 3 दिसंबर को शुरू होंगे।'
-  };
+/* ---------- the garden, from sunset to night. t is counted in screens scrolled ---------- */
+function story(t){T0=t;const{W,H,kx,ky,kw,kh,U,small}=G,A=ez(seg(t,0,.4)),n=ez(seg(t,2.25,3.05)),d=ez(seg(t,.12,.75));
+  hero.style.setProperty('--n',(d*.35+n*.65).toFixed(3));hero.style.setProperty('--m',seg(t,2.95,3.12).toFixed(3));hero.style.setProperty('--lit',ez(seg(t,.4,.9)).toFixed(3));
+  $('dusk').style.opacity=d;$('night').style.opacity=n;$('stars').style.opacity=n;$('sun').style.transform=`translateY(${ez(seg(t,0,2.3))*H*.52}px)`;
+  $('moon').style.opacity=seg(t,2.4,2.7);$('moon').style.transform=`translateY(${(1-ez(seg(t,2.35,3.1)))*H*.42}px)`;
+  $('copy').style.transform=`translateY(${-A*H*.16}px)`;$('copy').style.opacity=1-seg(t,.08,.36);$('copy').style.visibility=t>.38?'hidden':'';
+  $('press').style.transform=`translateY(${A*H*.42}px)`;$('press').style.visibility=t>.4?'hidden':'';
+  const hs=mix(mix(1,small?1.25:1.7,A),small?1.1:1.12,n),sh=small?0:-A*W*.235;$('house').style.transform=`translateX(${sh}px) scale(${hs})`;
+  /* parent: steps out, calls, taps, walks over */
+  const out=ez(seg(t,.25,.55)),go=ez(seg(t,2.45,3.1)),sx=G.hx+G.hw/2+sh+G.hw*hs*(.18+out*.5),sy=G.hy+G.hh*1.02,ex=kx-150*U+120*U,ey=ky+kh*350/360,sc=mix(small?.5:.47,1,go),mx=mix(sx,ex,go),my=mix(sy,ey,go)-Math.abs(Math.sin(go*Math.PI*5))*7*(go<1);
+  const mum=$('mum');mum.style.opacity=t>.24?1:0;mum.style.zIndex=t>2.45?3:1;$('house').style.zIndex=1;
+  mum.style.transform=`translate(${mx-120*U}px,${my-492*U}px) scale(${sc})`;const ps=t<1.4?'call':t<2.45?'press':t<3.08?'walk':'hold';if(mum.dataset.p!==ps)mum.dataset.p=ps;
+  /* the call that fades */
+  const q=seg(t,.45,1.42),up=ez(seg(q,.02,.4)),fs=mix(.3,small?1.12:.86,up),tx=W*(small?.09:.37),lx=mix(mx+34*U*sc,tx,up)+ez(seg(q,.45,1))*W*(small?.1:.09),ly=mix(my-352*U*sc,H*(small?.2:.27),up),N=LT.length;
+  LT.forEach((e,i)=>{const go2=ez(seg(q,.44+(N-i)*.022,.66+(N-i)*.022)),o=seg(q,.01+i*.008,.06+i*.008)*(1-go2);
+    e.style.opacity=o.toFixed(3);e.style.transform=`translate(${lx+LX[i]*fs+go2*W*.05}px,${ly+Math.sin(i*.9+q*7)*H*.008*up-go2*H*(.02+(i%3)*.025)}px) rotate(${(i%2?1:-1)*go2*22}deg) scale(${fs})`});
+  /* the tap that lands */
+  const wx=kx+kw*.2,wy=ky+kh*.63;if(t<.3)setArc(G.bx,G.by,wx,wy);else setArc(mx+9*U*sc,my-224*U*sc,wx,wy);
+  arc.children[0].style.opacity=t<.3?1-seg(t,.05,.25):seg(t,1.45,1.55)*(1-seg(t,2.15,2.35));if(t>.3)dotAt(seg(t,1.55,1.86));
+  if(t>.06){run++;kidSet(t<1.86||t>=2.45?(t>3.05?'lit':''):t<1.98?'buzz':'buzz front')}
+  const kq=ez(seg(t,2.2,2.9)),ks=(small?.5:1)*mix(1,small?.62:.36,kq);$('kw').setAttribute('transform',`translate(200 90) rotate(${kq*24}) scale(${ks}) translate(-200 -90)`);
+  const cap=t<.5?'':t<1.05?'You call.':t<1.45?'It doesn\u2019t get there.':t<1.9?'You tap.':t<2.42?'They turn around.':'';if($('capt').textContent!==cap)$('capt').textContent=cap;
+  $('msg').style.opacity=seg(t,2.85,3.12)}
 
-  var LOG = [
-    { s:'done', d:{en:'Sep 2026', hi:'सितंबर 2026'}, en:'V1 concept design for both bands', hi:'दोनों बैंड का V1 कॉन्सेप्ट डिज़ाइन' },
-    { s:'done', en:'Firmware written for both bands: radio link, gestures and alert levels', hi:'दोनों बैंड के लिए फ़र्मवेयर लिखा गया: रेडियो लिंक, जेस्चर और अलर्ट स्तर' },
-    { s:'done', en:'Software simulator of that firmware, the one on this page', hi:'उस फ़र्मवेयर का सॉफ़्टवेयर सिमुलेटर, जो इस पेज पर है' },
-    { s:'next', en:'Breadboard prototype on real parts', hi:'असली पुर्ज़ों पर ब्रेडबोर्ड प्रोटोटाइप' },
-    { s:'planned', en:'Pocket and sleep tests for accidental taps', hi:'अनजाने टैप के लिए जेब और नींद के परीक्षण' },
-    { s:'planned', en:'Battery run-time and splash tests', hi:'बैटरी चलने के समय और छींटों के परीक्षण' },
-    { s:'planned', en:'Strap fit on small wrists, with families', hi:'छोटी कलाइयों पर स्ट्रैप की फ़िटिंग, परिवारों के साथ' },
-    { s:'planned', en:'Build 20 pilot kits', hi:'20 पायलट किट बनाना' },
-    { s:'planned', en:'Four-week family and school pilot', hi:'चार हफ़्ते का परिवार और स्कूल पायलट' }
-  ];
-  var CHIP = { done:{en:'Done',hi:'हो गया'}, next:{en:'Next',hi:'अगला'}, planned:{en:'Planned',hi:'योजना में'} };
-  var KNOW_YES = [
-    { en:'Tap, hold, long hold and double tap are told apart.', hi:'टैप, होल्ड, लंबा होल्ड और डबल टैप अलग-अलग पहचाने जाते हैं।' },
-    { en:'The Got it and SOS flows work, including SOS with a trembling hand.', hi:'Got it और SOS का क्रम काम करता है, काँपते हाथ से SOS सहित।' },
-    { en:'An urgent message with no answer makes the Parent ring blink slowly.', hi:'जिस अर्जेंट संदेश का जवाब नहीं आता, उस पर पैरेंट रिंग धीरे-धीरे टिमटिमाती है।' }
-  ];
-  var KNOW_NO = [
-    { en:'Radio range in a home, a school and a crowded place', hi:'घर, स्कूल और भीड़ वाली जगह में रेडियो की दूरी' },
-    { en:'Battery life (target: 2 to 3 days)', hi:'बैटरी की उम्र (लक्ष्य: 2 से 3 दिन)' },
-    { en:'Water resistance (target: splashes and hand-washing)', hi:'पानी से बचाव (लक्ष्य: छींटे और हाथ धोना)' },
-    { en:'Drops and everyday knocks', hi:'गिरना और रोज़ की टक्करें' },
-    { en:'Strap fit on small wrists', hi:'छोटी कलाइयों पर स्ट्रैप की फ़िटिंग' },
-    { en:'Accidental taps in a pocket or in sleep. Two stray taps can switch Home and Outdoor.', hi:'जेब में या नींद में अनजाने टैप। दो अनजाने टैप होम और आउटडोर बदल सकते हैं।' },
-    { en:'Whether children understand the five words and icons', hi:'क्या बच्चे पाँच शब्द और आइकन समझते हैं' }
-  ];
-  var LIMITS = [
-    { en:'<strong>Not certified.</strong> Not a medical device. Not for sale.', hi:'<strong>प्रमाणित नहीं।</strong> मेडिकल डिवाइस नहीं। बिक्री के लिए नहीं।' },
-    { en:'<strong>Not a replacement</strong> for watching your child, or for emergency services. linki does not call anyone.', hi:'<strong>बच्चे पर नज़र रखने का विकल्प नहीं</strong>, और आपातकालीन सेवाओं का भी नहीं। linki किसी को कॉल नहीं करता।' },
-    { en:'<strong>SOS reaches only the paired Parent Band</strong>, only within radio range, and only if both batteries are charged.', hi:'<strong>SOS सिर्फ़ जोड़ी वाले पैरेंट बैंड तक पहुँचता है</strong>, सिर्फ़ रेडियो की दूरी के भीतर, और तभी जब दोनों बैटरियाँ चार्ज हों।' },
-    { en:'<strong>No location, no recording, no data stored</strong> by the bands.', hi:'<strong>बैंड न लोकेशन लेते हैं, न रिकॉर्डिंग करते हैं, न कोई डेटा रखते हैं।</strong>' },
-    { en:'<strong>Pilot kits are loaned</strong> under a written agreement and returned afterwards.', hi:'<strong>पायलट किट लिखित समझौते पर उधार दिए जाते हैं</strong> और बाद में लौटाए जाते हैं।' },
-    { en:'<strong>Photos or video of a child</strong> only with written parent consent.', hi:'<strong>बच्चे की तस्वीर या वीडियो</strong> सिर्फ़ माता-पिता की लिखित सहमति से।' }
-  ];
-  var FAQ = [
-    { q:{en:'Does it cost anything?', hi:'क्या इसकी कोई कीमत है?'}, a:{en:'The pilot is free. The kit is loaned and you return it. No sale is planned until the pilot results are in and certification is done.', hi:'पायलट मुफ़्त है। किट उधार दी जाती है और आप उसे लौटा देते हैं। जब तक पायलट के नतीजे नहीं आते और प्रमाणन नहीं होता, बिक्री की कोई योजना नहीं है।'} },
-    { q:{en:'What data does it collect?', hi:'यह कौन-सा डेटा इकट्ठा करता है?'}, a:{en:'The bands collect nothing and send nothing online. The pilot form keeps only what you type, and it is used only to contact you.', hi:'बैंड कुछ इकट्ठा नहीं करते और ऑनलाइन कुछ नहीं भेजते। पायलट फ़ॉर्म में सिर्फ़ वही रहता है जो आप लिखते हैं, और उसका इस्तेमाल सिर्फ़ आपसे संपर्क के लिए होता है।'} },
-    { q:{en:'What if the bands are out of range?', hi:'अगर बैंड दूरी से बाहर हों तो?'}, a:{en:'The message does not arrive. If an urgent message gets no answer, the Parent ring blinks slowly, so the parent knows it may not have been seen.', hi:'संदेश नहीं पहुँचता। अगर किसी अर्जेंट संदेश का जवाब नहीं आता, तो पैरेंट रिंग धीरे-धीरे टिमटिमाती है, ताकि माता-पिता को पता चले कि शायद उसे देखा नहीं गया।'} },
-    { q:{en:'Who is it for?', hi:'यह किसके लिए है?'}, a:{en:'Deaf and hard-of-hearing children who do not have phones, and their parents. We will confirm the right age with each family in the pilot.', hi:'बधिर और कम सुनने वाले बच्चे जिनके पास फ़ोन नहीं है, और उनके माता-पिता। सही उम्र हम पायलट में हर परिवार के साथ तय करेंगे।'} },
-    { q:{en:'When can I buy one?', hi:'मैं इसे कब खरीद सकता हूँ?'}, a:{en:'Not yet. Apply for the pilot to hear first.', hi:'अभी नहीं। सबसे पहले खबर पाने के लिए पायलट के लिए आवेदन करें।'} }
-  ];
+async function call(){if(T0>.06)return;const me=++run,ok=()=>me===run;kidSet('');hs.textContent='On its way.';hop();
+  if(!calm){const t0=performance.now();await new Promise(r=>{const f=t=>{const q=cl((t-t0)/480,.001);if(!ok())return r();dotAt(q);q<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});if(!ok())return}
+  kidSet('buzz');vib([180]);hs.textContent='One short buzz. LOOK.';await wait(850);if(!ok())return;
+  kidSet('buzz front');hs.textContent='And they turn around.';await wait(5200);if(!ok())return;kidSet('');hs.textContent='Press again.'}
+hb.addEventListener('pointerdown',()=>hb.classList.add('down'));for(const e of['pointerup','pointercancel','pointerleave'])hb.addEventListener(e,()=>hb.classList.remove('down'));
+hb.addEventListener('click',call);
 
-  var EN = {};
-  var CAP = {
-    en:{
-      none:'Nothing yet. Press the Parent Band button.',
-      ping:'Tap. Ping sent. The Child Band buzzes once and shows LOOK.',
-      action:'Short hold. Action sent. Two buzzes, and the screen shows {a}.',
-      urgent:'Long hold. Urgent sent. The screen shows {a} and buzzes until the child taps Got it.',
-      gotit:'Child tapped. Got it goes back to the Parent Band, and its ring turns green.',
-      timeout:'No answer yet. The Parent ring blinks slowly: the child may not have seen it.',
-      sos:'Child held the button. SOS reaches the Parent Band, and its ring flashes red.',
-      sosack:'Parent tapped. SOS acknowledged, and the ring stops flashing.',
-      mode:'Double tap. Mode is now {a}. The Child Band shows it.'
-    },
-    hi:{
-      none:'अभी कुछ नहीं। पैरेंट बैंड का बटन दबाएँ।',
-      ping:'टैप। पिंग भेजा गया। चाइल्ड बैंड एक बार कंपन करता है और LOOK दिखाता है।',
-      action:'छोटा होल्ड। एक्शन भेजा गया। दो कंपन, और स्क्रीन पर {a} दिखता है।',
-      urgent:'लंबा होल्ड। अर्जेंट भेजा गया। स्क्रीन पर {a} दिखता है और जब तक बच्चा Got it न दबाए, कंपन होता रहता है।',
-      gotit:'बच्चे ने टैप किया। Got it पैरेंट बैंड तक लौटा, और उसकी रिंग हरी हो गई।',
-      timeout:'अभी जवाब नहीं आया। पैरेंट रिंग धीरे-धीरे टिमटिमा रही है: शायद बच्चे ने नहीं देखा।',
-      sos:'बच्चे ने बटन दबाए रखा। SOS पैरेंट बैंड तक पहुँचा, और उसकी रिंग लाल चमक रही है।',
-      sosack:'पैरेंट ने टैप किया। SOS स्वीकार हुआ, और रिंग का चमकना बंद हो गया।',
-      mode:'डबल टैप। मोड अब {a} है। चाइल्ड बैंड इसे दिखाता है।'
-    }
-  };
-  var EN_OPT = {
-    'fRole:parent':'Parent or carer', 'fRole:deaf':'Deaf or hard-of-hearing adult', 'fRole:school':'School or association', 'fRole:other':'Someone else',
-    'fAge:u6':'Under 6', 'fAge:6-9':'6 to 9', 'fAge:10-13':'10 to 13', 'fAge:14+':'14 and over',
-    'fComm:isl':'Sign language', 'fComm:spoken':'Spoken language', 'fComm:both':'Both', 'fComm:other':'Other'
-  };
-  var FORM_MSG = {
-    en:{ bad:'Please fill in your name and a valid email, and tick the box.', off:'Applications are not open yet, so nothing was sent. Please check back soon.', ok:'Thank you. Your application is in. We will reply by email.', sending:'Sending…', err:'Something went wrong. Please try again.' },
-    hi:{ bad:'कृपया अपना नाम और सही ईमेल भरें, और बॉक्स पर टिक करें।', off:'यह प्रीव्यू अभी किसी साइन-अप सूची से जुड़ा नहीं है, इसलिए कुछ भेजा नहीं गया।', ok:'धन्यवाद। आपका आवेदन मिल गया। हम ईमेल से जवाब देंगे।', sending:'भेजा जा रहा है…', err:'कुछ गड़बड़ हुई। कृपया फिर कोशिश करें।' }
-  };
+/* ---------- the two working bands ---------- */
+const ICO={eye:'<path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',dinner:'<circle cx="12" cy="12" r="6.500"/><path d="M2 5v5M2 14v5M22 5v14"/>',wait:'<path d="M8 5v14M16 5v14"/>',come:'<path d="M12 3v13M6 11l6 6 6-6M4 21h16"/>',stop:'<path d="M8.500 3h7L21 8.500v7L15.500 21h-7L3 15.500v-7zM8 12h8"/>',home:'<path d="M4 11l8-7 8 7M6 10v10h12V10"/>',out:'<path d="M12 21v-6M12 3l6 12H6z"/>',ok:'<path d="M4 12.500l5 5L20 6"/>',sos:'<path d="M12 3l10 17H2zM12 9.500v5M12 17v.1"/>'};
+const face=(ico,word,col,fill)=>`<circle r="14.800" fill="${fill?col:'none'}" stroke="${col}" stroke-width="1.700"/><g transform="translate(-4.600 -11.500) scale(.385)" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round">${ICO[ico]}</g><text text-anchor="middle" fill="#fff" font-family="Gabarito,sans-serif" font-weight="800" font-size="${word.length>5&&!word.includes(' ')?5.800:word.includes(' ')?6.200:7.200}">${word.split(' ').map((w,i,a)=>`<tspan x="0" y="${a.length>1?4.200+i*5.900:6.600}">${w}</tspan>`).join('')}</text>`;
+const S={look:['eye','LOOK','#2F6BFF','#D8E4FF',[180]],dinner:['dinner','DINNER','#C98300','#FFE7B0',[140,110,140]],wait:['wait','WAIT','#C98300','#FFE7B0',[140,110,140]],now:['come','COME NOW','#E2501F','#FFD3C2',[420,150,420,150,420]],stop:['stop','STOP','#E2501F','#FFD3C2',[420,150,420,150,420]]};
+let mode='home',urgent=false,sos=false,T=[],late=0,ledT=0,clr=0;
+const said=t=>$('said').textContent=t,led=(c,col)=>{clearTimeout(ledT);$('led').setAttribute('class','led '+c);if(col)$('led').style.setProperty('--t',col)};
+const field=c=>$('try').style.setProperty('--f',c),fly=d=>{hop();const p=$('pkt');p.className='';void p.offsetWidth;p.className=d};
+const rest=()=>{$('face').innerHTML=''},hush=()=>{T.forEach(clearTimeout);T=[];clearTimeout(clr);clearTimeout(late);$('cBand').classList.remove('shake');vib(0)};
+function buzz(p){const beat=$('beat');beat.innerHTML=p.map((d,i)=>i%2?'':`<i style="width:${Math.round(d/7)}px"></i>`).join('');let t=0;p.forEach((d,i)=>{if(!(i%2)){T.push(setTimeout(()=>$('cBand').classList.add('shake'),t),setTimeout(()=>$('cBand').classList.remove('shake'),t+d))}t+=d});vib(p)}
+function send(k){const[i,w,c,f,p]=S[k];hush();urgent=false;sos=false;fly('c');field(f);led('wait',c);
+  T.push(setTimeout(()=>{$('face').innerHTML=face(i,w,c,k==='now'||k==='stop');buzz(p);
+    if(k==='now'||k==='stop'){urgent=true;said(`${w}. It buzzes again every 2.5 seconds until the child taps Got it. Tap the Child Band to answer.`);
+      for(let n=1;n<4;n++)T.push(setTimeout(()=>urgent&&buzz(p),2500*n));
+      late=setTimeout(()=>{if(urgent){led('slow');said('No answer yet. The parent\'s ring blinks slowly in amber: they may not have seen it.')}},10000)}
+    else{said(`${w}. ${p.length>1?'Two short buzzes':'One short buzz'}, and the word on the screen.`);ledT=setTimeout(()=>led(''),1800);clr=setTimeout(rest,6000)}},430))}
+function flip(){mode=mode==='home'?'out':'home';hush();urgent=false;fly('c');led('ok');ledT=setTimeout(()=>led(''),900);T.push(setTimeout(()=>{$('face').innerHTML=face(mode,mode==='home'?'HOME':'OUT','#6F6A8C');buzz([90]);said(mode==='home'?'Switched to Home. Holds now say DINNER and COME NOW.':'Switched to Outdoor. Holds now say WAIT and STOP.');clr=setTimeout(rest,2600)},430))}
+function got(){if(!urgent){said('Got it answers an urgent message. Press “Time to come in” first.');return}hush();urgent=false;fly('p');$('face').innerHTML=face('ok','GOT IT','#12915E',true);field('#C9F2DD');said('Got it. The buzzing stops, and the parent\'s ring turns green.');T.push(setTimeout(()=>{led('ok');ledT=setTimeout(()=>led(''),4000)},430));clr=setTimeout(rest,4500)}
+function help(){hush();urgent=false;sos=true;fly('p');$('face').innerHTML=face('sos','SOS','#D81B55',true);field('#FFD0DF');said('SOS. The parent\'s ring flashes until the parent taps. It reaches the Parent Band only.');T.push(setTimeout(()=>led('sos'),430))}
+function calmSos(){sos=false;hush();fly('c');led('ok');ledT=setTimeout(()=>led(''),3000);said('The parent has seen the SOS. On their way.');clr=setTimeout(rest,1500)}
 
-  var lang = 'en', lines = [];
-  function cap(key, a){ var s = CAP[lang][key] || CAP.en[key] || key; return s.replace('{a}', a == null ? '' : a); }
-  function pick(o){ return o[lang] || o.en; }
+const mark=k=>all('#moments button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k));
+const LIM=1100,HALF=400;let ps=0,pf=false,pt=0,cs=0,cf=false,r1=0,r2=0;
+const dash=(el,q)=>{const L=el.id==='pHold'?82:98.100;el.style.strokeDashoffset=L*(1-q)};
+function pDown(){if(ps)return;ps=performance.now();pf=false;$('pBtn').classList.add('down');const f=()=>{if(!ps)return;const h=performance.now()-ps;dash($('pHold'),Math.min(1,h/LIM));$('pHold').style.stroke=h>HALF?'#FFD84D':'#fff';if(h>=LIM&&!pf){pf=true;const k=mode==='home'?'now':'stop';mark(k);send(k)}r1=requestAnimationFrame(f)};f()}
+function pUp(cancel){if(!ps)return;const n=performance.now(),h=n-ps;ps=0;cancelAnimationFrame(r1);dash($('pHold'),0);$('pBtn').classList.remove('down');if(pf||cancel===true)return;
+  if(h>=HALF){const k=mode==='home'?'dinner':'wait';mark(k);send(k);pt=0}else if(sos)calmSos();else if(n-pt<HALF){pt=0;mark('');flip()}else{pt=n;mark('look');send('look')}}
+function cDown(){if(cs)return;cs=performance.now();cf=false;$('cHold').style.stroke='#FF3E7A';const f=()=>{if(!cs)return;const h=performance.now()-cs;if(h>200)dash($('cHold'),Math.min(1,h/LIM));if(h>=LIM&&!cf){cf=true;mark('sos');help()}r2=requestAnimationFrame(f)};f()}
+function cUp(cancel){if(!cs)return;cs=0;cancelAnimationFrame(r2);dash($('cHold'),0);if(!cf&&cancel!==true){if(urgent)mark('got');got()}}
+let busy=false;
+const bind=(b,d,u)=>{const D=()=>busy||d(),U=c=>busy||u(c);b.addEventListener('pointerdown',e=>{if(e.button)return;try{b.setPointerCapture(e.pointerId)}catch(_){}D()});b.addEventListener('pointerup',()=>U());b.addEventListener('pointercancel',()=>U(true));b.addEventListener('contextmenu',e=>e.preventDefault());
+  b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();e.repeat||D()}});b.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')U()});b.addEventListener('blur',()=>U(true));
+  b.addEventListener('click',e=>{if(e.detail===0&&!e.pointerType){D();setTimeout(U,80)}})};
+bind($('pBtn'),pDown,pUp);bind($('cBtn'),cDown,cUp);
 
-  function renderLists(){
-    var ol = $('logList'); ol.innerHTML = '';
-    LOG.forEach(function(e){
-      var li = document.createElement('li'); li.className = e.s;
-      var chip = document.createElement('span'); chip.className = 'chip ' + e.s; chip.textContent = pick(CHIP[e.s]);
-      var t = document.createElement('span'); t.className = 't'; t.textContent = pick(e);
-      li.appendChild(chip); li.appendChild(t);
-      if (e.d){ var d = document.createElement('span'); d.className = 'd'; d.textContent = pick(e.d); li.appendChild(d); }
-      ol.appendChild(li);
-    });
-    [['knowYes', KNOW_YES], ['knowNo', KNOW_NO]].forEach(function(p){
-      var ul = $(p[0]); ul.innerHTML = '';
-      p[1].forEach(function(e){ var li = document.createElement('li'); li.textContent = pick(e); ul.appendChild(li); });
-    });
-    var lu = $('limitList'); lu.innerHTML = '';
-    LIMITS.forEach(function(e){ var li = document.createElement('li'); li.innerHTML = pick(e); lu.appendChild(li); });
-    var fq = $('faqList'); fq.innerHTML = '';
-    FAQ.forEach(function(e){
-      var d = document.createElement('details'); var s = document.createElement('summary'); s.textContent = pick(e.q);
-      var p = document.createElement('p'); p.textContent = pick(e.a); d.appendChild(s); d.appendChild(p); fq.appendChild(d);
-    });
-    $('cKits').textContent = PILOT.kits + ' / ' + PILOT.kitsOf;
-    $('cFam').textContent = PILOT.families + ' / ' + PILOT.familiesOf;
-    $('cSch').textContent = PILOT.school + ' / ' + PILOT.schoolOf;
-  }
+const P=async ms=>{pDown();await wait(ms);pUp()},C=async ms=>{cDown();await wait(ms);cUp()};
+const need=async m=>{if(mode!==m){pt=0;await P(80);await wait(120);await P(80);await wait(1300)}};
+const PLAY={look:()=>P(90),dinner:async()=>{await need('home');await P(650)},wait:async()=>{await need('out');await P(650)},now:async()=>{await need('home');await P(1250)},got:async()=>{if(!urgent){await need('home');await P(1250);await wait(1900)}await C(120)},sos:()=>C(1250)};
+$('moments').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||busy)return;busy=true;sos=false;pt=0;
+  if(innerWidth<941){$('try').querySelector('.pair').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});await wait(calm?0:450)}
+  try{await PLAY[b.dataset.m]()}finally{busy=false;mark(b.dataset.m)}});
+$('vib').hidden=!('vibrate' in navigator&&matchMedia('(pointer:coarse)').matches);
 
-  function applyLang(l){
-    lang = l;
-    try{ document.documentElement.lang = l; }catch(e){}
-    document.querySelectorAll('[data-i18n]').forEach(function(el){
-      var k = el.getAttribute('data-i18n');
-      if (!(k in EN)) EN[k] = el.textContent;
-      el.textContent = (l === 'hi' && HI[k]) ? HI[k] : EN[k];
-    });
-    document.querySelectorAll('.seg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
-    $('pBtn').setAttribute('aria-label', l === 'hi' ? 'पैरेंट बैंड का बटन। टैप, होल्ड या डबल टैप करें।' : 'Parent Band button. Tap, hold, or double tap.');
-    $('cBtn').setAttribute('aria-label', l === 'hi' ? 'चाइल्ड बैंड का बटन। Got it के लिए टैप करें। SOS के लिए दबाए रखें।' : 'Child Band button. Tap to say Got it. Hold for SOS.');
-    renderLists(); renderLive(); renderIsl();
-    try{ localStorage.setItem('linki-lang', l); }catch(e){}
-  }
-  function say(key, a){ lines.unshift({k:key, a:a}); lines = lines.slice(0,3); renderLive(); }
-  function renderLive(){
-    var ol = $('liveList'); ol.innerHTML = '';
-    if (!lines.length){ var li = document.createElement('li'); li.textContent = cap('none'); li.style.fontWeight = '400'; li.style.color = '#C4CCEB'; ol.appendChild(li); return; }
-    lines.forEach(function(L){ var li = document.createElement('li'); li.textContent = cap(L.k, L.a); ol.appendChild(li); });
-  }
-  function renderIsl(){
-    document.querySelectorAll('[data-isl]').forEach(function(host){
-      host.innerHTML = '';
-      var id = ISL[host.getAttribute('data-isl')];
-      if (!id) return;
-      var a = document.createElement('a'); a.className = 'btn ghost small islbtn'; a.target = '_blank'; a.rel = 'noopener';
-      a.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
-      a.textContent = lang === 'hi' ? 'ISL में देखें' : 'Watch with sign language';
-      host.appendChild(a);
-    });
-  }
+/* ---------- colours, families ---------- */
+$('face2').innerHTML=face('ok','GOT IT','#12915E',true);
+$('cols').innerHTML=[['Lavender','#A99BFF'],['Midnight','#3A4063'],['Sand','#E6D5B8'],['Mint','#9FE0BC'],['Sky','#86B6E2']].map(([n,c],i)=>`<button type="button" style="--c:${c}" data-c="${c}" aria-pressed="${!i}"><i></i>${n}</button>`).join('');
+$('cols').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.documentElement.style.setProperty('--band',b.dataset.c);all('button',$('cols')).forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('fam').innerHTML=Array.from({length:10},(_,i)=>{const o=i>8,a=o?'none':'#231942',b=o?'none':i%2?'#FF5A45':'#5B47E8',s=o?'stroke="#231942" stroke-width="3" stroke-dasharray="5 5"':'';return`<svg viewBox="0 0 100 130" style="--i:${i}"><g fill="${a}" ${s}><circle cx="36" cy="24" r="18"/><path d="M8 126V78Q8 48 36 48T64 78V126Z"/></g><g fill="${b}" ${s}><circle cx="76" cy="66" r="14"/><path d="M56 126V104Q56 85 76 85T96 104V126Z"/></g></svg>`}).join('');
 
-  /* ============ icons + screens ============ */
-  var ICO = {
-    eye:'<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
-    dinner:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/>',
-    wait:'<rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/>',
-    come:'<path d="M2.5 12h7M6.5 8l4 4-4 4"/><path d="M21.5 12h-7M17.5 8l-4 4 4 4"/>',
-    stop:'<path d="M8.5 3h7L21 8.5v7L15.5 21h-7L3 15.5v-7z"/><path d="M8 12h8"/>',
-    home:'<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>',
-    outdoor:'<path d="M12 21v-6"/><path d="M12 3l6 8h-3l4 6H5l4-6H6z"/>',
-    check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
-    sos:'<path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18h.01"/>'
-  };
-  function svg(name){ return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICO[name] + '</svg>'; }
-  document.querySelectorAll('[data-ico]').forEach(function(el){ el.insertAdjacentHTML('afterbegin', svg(el.getAttribute('data-ico'))); });
-  var WORDS = { LOOK:{ico:'eye'}, DINNER:{ico:'dinner'}, WAIT:{ico:'wait'}, 'COME NOW':{ico:'come'}, STOP:{ico:'stop'} };
+/* ---------- the band, opened up ---------- */
+const SH=$('shell').getAttribute('d'),ISO='scale(5.300) scale(1 .52) rotate(-34)',HOLE='M16.700 0A16.700 16.700 0 1 0-16.700 0A16.700 16.700 0 1 0 16.700 0Z';
+const slab=(d,top,side,deep)=>Array.from({length:Math.ceil(deep/3)},(_,i)=>`<path transform="translate(0 ${deep-i*3}) ${ISO}" d="${d}" ${side==='side'?'class="side"':`fill="${side}"`} fill-rule="evenodd"/>`).join('')+`<path transform="${ISO}" d="${d}" fill="${top}" fill-rule="evenodd"/>`;
+const box=(w,h,rr=2)=>`M${-w+rr}-${h}H${w-rr}Q${w}-${h} ${w}-${h-rr}V${h-rr}Q${w} ${h} ${w-rr} ${h}H${-w+rr}Q${-w} ${h} ${-w} ${h-rr}V${-h+rr}Q${-w}-${h} ${-w+rr}-${h}Z`,disc=R=>`M${R} 0A${R} ${R} 0 1 0-${R} 0A${R} ${R} 0 1 0 ${R} 0Z`;
+const LY=[['Back, with four screws',slab(SH,'#8E7FE6','#5E50B0',12)+[[-13.6,-23],[13.6,-23],[-13.6,23],[13.6,23]].map(([x,y])=>`<g transform="${ISO}"><circle cx="${x}" cy="${y}" r="2.600" fill="#231942"/><circle cx="${x}" cy="${y}" r="1.700" fill="#C9C4DA"/></g>`).join('')],
+ ['Buzz motor',slab(disc(6),'#DAD6E8','#8F89A8',12)],['Battery',slab(box(10,15),'#FFD84D','#C99A12',18)],['Board and radio',slab(box(9,10.5,1),'#2FA58C','#16685A',6)+`<path transform="${ISO}" d="M-5-7H5V3H-5Z" fill="#DAD6E8"/>`],
+ ['Screen',slab(disc(17.5),'#0C0820','#463C6B',8)+`<g transform="${ISO}"><circle r="14.500" fill="none" stroke="#2F6BFF" stroke-width="1.700"/></g>`],['Case',slab(SH+HOLE,'var(--band)','side',42)]];
+$('boom').innerHTML=LY.map(l=>`<g class="ly">${l[1]}<g class="lb"><path d="M${l[0]==='Buzz motor'?44:l[0]==='Battery'||l[0][0]==='B'&&l[0][1]==='o'?70:112} 0H190" stroke="#231942" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/><text x="202" y="8">${l[0]}</text></g></g>`).join('');
+const lys=all('.ly',$('boom'));
+let oq=-1;const open=q=>q!==oq&&(oq=q,1)&&lys.forEach((g,i)=>{const shut=[62,52,44,36,22,0][i],wide=[232,150,72,-12,-92,-196][i];g.setAttribute('transform',`translate(196 ${308+mix(shut,wide,q)})`);g.lastElementChild.style.opacity=seg(q,.55,1)});open(1);
 
-  /* vibration bars */
-  (function(){ var w = $('wave'); for (var i = 0; i < 30; i++){ var s = document.createElement('span'); s.style.setProperty('--i', i); w.appendChild(s); } })();
+/* ---------- the dot that runs down the page ---------- */
+const TR=$('trail'),secs=['.ways','.try','.bands','.why','.prog','.sch','.join'].map(c=>document.querySelector('.band'+c)),NS='http://www.w3.org/2000/svg';let road,tail,ball,YL=[],RL=0,at=0,landed=false;
+function lay(){const m=document.querySelector('main').getBoundingClientRect(),W=m.width,g=Math.max(9,(W-Math.min(1240,W-2*parseFloat(getComputedStyle(secs[1]).paddingLeft)))/4),xl=g,xr=W-g;let all2='',out='';
+  secs.forEach((e,i)=>{const b=e.getBoundingClientRect(),y=b.top-m.top,pad=parseFloat(getComputedStyle(e).paddingTop),right=i%2===0,X=right?xr:xl,Y=y+b.height;let d;
+    if(!i)d=`M${X} ${y}`;else{const from=right?xl:xr;d=`M${from} ${y}C${from} ${y+pad*.55} ${X} ${y+pad*.2} ${X} ${y+pad*.8}`}
+    if(e.id==='join'){const s=$('send').getBoundingClientRect(),by=s.top-m.top+s.height/2;d+=`V${by-34}Q${X} ${by} ${s.right-m.left+9} ${by}`}else d+=`V${Y}`;
+    all2+=i?d.replace(/^M[^C]*/,''):d;out+=`<path d="${d}" fill="none" stroke="${e.matches('.dark')?'#fff':'#231942'}" opacity=".45" stroke-width="3" stroke-dasharray="1 11" stroke-linecap="round"/>`});
+  TR.innerHTML=out+`<path id="road" d="${all2}" fill="none"/><path id="tail" d="${all2}" fill="none" stroke="#FF5A45" stroke-width="6" stroke-linecap="round"/><circle id="ball" r="${W>760?11:7}" fill="#FFD84D" stroke="#231942" stroke-width="3"/>`;
+  road=$('road');tail=$('tail');ball=$('ball');RL=road.getTotalLength();YL=Array.from({length:401},(_,i)=>road.getPointAtLength(RL*i/400).y);at=Math.min(at,RL)}
+const lenAt=y=>{if(y<=YL[0])return 0;if(y>=YL[400]-1)return RL;let a=0,b=400;while(b-a>1){const c=a+b>>1;YL[c]<y?a=c:b=c}return RL*(a+(y-YL[a])/Math.max(.01,YL[b]-YL[a]))/400};
+let raf=0;function frame(){raf=0;const vh=innerHeight;
+  if(!flat){const top=$('garden').getBoundingClientRect().top-66,t=cl(-top/(G.H+66),0,3.8);if(t!==T0||!G.done){story(t);G.done=1}
+    const wb=secs[0].getBoundingClientRect().bottom,hd=document.querySelector('header'),dk=t>.42&&wb>40;hd.classList.toggle('nite',dk);hd.style.setProperty('--hb',!dk?'var(--lilac)':t<2.5?'#4B3AA6':t<3.79?'#150E2E':'#231942');
+    const f=$('boom').getBoundingClientRect(),s=(vh-f.top)/(vh+f.height);open(ez(seg(s,.2,.46))*(1-ez(seg(s,.82,.93))))}
+  if(!road)return;const goal=lenAt(vh*.62-document.querySelector('main').getBoundingClientRect().top),df=goal-at;at=flat?goal:Math.abs(df)>1600?goal-Math.sign(df)*400:at+df*.16;if(Math.abs(goal-at)<.6)at=goal;
+  const p=road.getPointAtLength(at);ball.setAttribute('cx',p.x);ball.setAttribute('cy',p.y);const L=Math.min(110,at);tail.setAttribute('stroke-dasharray',`${L} ${RL}`);tail.setAttribute('stroke-dashoffset',-(at-L));ball.style.opacity=tail.style.opacity=at>1?1:0;
+  if(at>=RL-2&&!landed){landed=true;$('send').classList.add('hit')}if(at<RL-300&&landed){landed=false;$('send').classList.remove('hit')}
+  if(at!==goal)kick()}
+const kick=()=>raf||(raf=requestAnimationFrame(frame)),relay=()=>{measure();letters();if(flat)setArc(G.bx,G.by,G.kx+G.kw*.2,G.ky+G.kh*.63);lay();G.done=0;kick()};
+addEventListener('scroll',kick,{passive:true});const roMain=new ResizeObserver(relay);roMain.observe(document.querySelector('main'));document.fonts&&document.fonts.ready.then(relay);relay();
 
-  /* ============ state ============ */
-  var pMode = 'HOME', cMode = 'HOME';
-  var P = { isDown:false, btnDown:false, start:0, stopFired:false, waiting:false, lastRel:0, awaiting:false, deadline:0, solidUntil:0, sos:false, timedOutSaid:false };
-  var C = { isDown:false, btnDown:false, hold0:0, relAt:0, sosArmed:false, urgent:false, lastBuzz:0, clearAt:0, view:null };
-  var touched = false, flashT = 0;
+/* ---------- things that play when you reach them ---------- */
+const seen=(el,f,th=.6,m='0px')=>{const io=new IntersectionObserver(es=>es.forEach(e=>f(e.isIntersecting,e.target)),{threshold:th,rootMargin:m});io.observe(el)};
+if(!calm){all('#ways li').forEach((li,i)=>{const act=()=>{li.classList.remove('act');void li.offsetWidth;li.classList.add('act',['hello','stomp','light','nudge'][i]);if(i===2){const w=li.closest('.ways');w.classList.remove('flick');void w.offsetWidth;w.classList.add('flick')}};let once=false;
+    seen(li,v=>{if(v&&!once){once=true;act()}},1,'0px 0px -28% 0px')});
+  seen($('first'),v=>{if(v)$('first').classList.add('go')},.7);}
+seen(hero,v=>hero.classList.toggle('idle',!v),0);
+seen($('fam'),v=>{if(v)$('fam').classList.add('on')},.5);
 
-  function flash(key){
-    document.querySelectorAll('.grow-row').forEach(function(r){ r.classList.toggle('on', r.getAttribute('data-key') === key); });
-    clearTimeout(flashT);
-    flashT = setTimeout(function(){ document.querySelectorAll('.grow-row').forEach(function(r){ r.classList.remove('on'); }); }, 1900);
-  }
-
-  /* ============ link + haptics ============ */
-  function fly(dir){
-    var p = $('pkt'); p.classList.remove('go-c','go-p'); void p.offsetWidth; p.classList.add(dir === 'c' ? 'go-c' : 'go-p');
-    setTimeout(function(){ p.classList.remove('go-c','go-p'); }, 560);
-  }
-  function toChild(pkt){ fly('c'); setTimeout(function(){ childRecv(pkt); }, K.LAT); }
-  function toParent(pkt){ fly('p'); setTimeout(function(){ parentRecv(pkt); }, K.LAT); }
-
-  var buzzTimers = [];
-  function buzz(pattern){
-    buzzTimers.forEach(clearTimeout); buzzTimers = [];
-    var el = $('cBand'), wv = $('wave'); el.classList.remove('buzzing'); wv.classList.remove('on');
-    var t = 0;
-    pattern.forEach(function(d, i){
-      if (i % 2 === 0){
-        buzzTimers.push(setTimeout(function(){ el.classList.add('buzzing'); wv.classList.add('on'); }, t));
-        buzzTimers.push(setTimeout(function(){ el.classList.remove('buzzing'); wv.classList.remove('on'); }, t + d));
-      }
-      t += d;
-    });
-    try{ if (navigator.vibrate) navigator.vibrate(pattern); }catch(e){}
-  }
-  var PAT = { ping:[180], action:[140,90,140], urgent:[420,140,420,140,420] };
-
-  /* ============ Parent Band (mirrors the firmware) ============ */
-  function parentSend(tier, text){
-    toChild({ tier:tier, text:text, mode:pMode });
-    if (tier === 'urgent'){ P.awaiting = true; P.deadline = now() + K.ACK; P.timedOutSaid = false; }
-  }
-  function parentRecv(pkt){
-    if (pkt.tier === 'ack'){ P.awaiting = false; P.solidUntil = now() + 3000; say('gotit'); }
-    else if (pkt.tier === 'sos'){ P.sos = true; say('sos'); }
-  }
-  function cycleMode(){
-    pMode = pMode === 'HOME' ? 'OUTDOOR' : 'HOME';
-    flash('double');
-    toChild({ tier:'mode', mode:pMode });
-  }
-  var pArc = $('pArc'), pBtn = $('pBtn'), pBand = $('pBand');
-  function tickParent(t){
-    if (P.isDown){
-      if (!P.btnDown){ P.btnDown = true; P.start = t; P.stopFired = false; pBtn.classList.add('down'); }
-      var held = t - P.start;
-      if (held >= K.STOP && !P.stopFired){
-        P.stopFired = true; P.waiting = false;
-        parentSend('urgent', pMode === 'HOME' ? 'COME NOW' : 'STOP'); flash('long');
-        pArc.style.stroke = '#F0705E';
-      }
-      if (!P.stopFired) pArc.style.stroke = held >= K.COME ? '#E8A44A' : '#5AA0FF';
-      pArc.style.strokeDashoffset = String(ARC * (1 - Math.min(1, held / K.STOP)));
-    } else if (P.btnDown){
-      P.btnDown = false; pBtn.classList.remove('down');
-      var h = t - P.start;
-      pArc.style.strokeDashoffset = String(ARC);
-      if (!P.stopFired){
-        if (h < K.COME){
-          if (P.sos){ P.sos = false; say('sosack'); }
-          else {
-            var second = P.waiting && (t - P.lastRel) < K.DT;
-            parentSend('ping', 'LOOK');
-            if (second){ P.waiting = false; cycleMode(); }
-            else { P.waiting = true; P.lastRel = t; flash('tap'); }
-          }
-        } else {
-          parentSend('action', pMode === 'HOME' ? 'DINNER' : 'WAIT'); flash('hold');
-          P.waiting = false;
-        }
-      }
-    }
-    if (P.waiting && (t - P.lastRel) >= K.DT) P.waiting = false;
-
-    var led = 'idle';
-    if (P.sos) led = 'sos';
-    else if (P.solidUntil > t) led = 'solid';
-    else if (P.awaiting){
-      if (t > P.deadline){ led = 'timeout'; if (!P.timedOutSaid){ P.timedOutSaid = true; say('timeout'); } }
-      else led = 'awaiting';
-    }
-    if (pBand.getAttribute('data-led') !== led) pBand.setAttribute('data-led', led);
-  }
-
-  /* ============ Child Band (mirrors the firmware) ============ */
-  var cScreen = $('cScreen'), cArc = $('cArc'), cBtn = $('cBtn');
-  function childRecv(pkt){
-    cMode = pkt.mode || cMode;
-    if (pkt.tier === 'mode'){ C.view = { cls:'t-ok', mode:true }; C.clearAt = now() + 1600; renderChild(); buzz(PAT.ping); say('mode', cMode); return; }
-    var w = WORDS[pkt.text] || WORDS.LOOK;
-    if (pkt.tier === 'ping'){ C.view = { word:pkt.text, ico:w.ico, cls:'t-ping' }; C.clearAt = now() + 2500; buzz(PAT.ping); say('ping'); }
-    else if (pkt.tier === 'action'){ C.view = { word:pkt.text, ico:w.ico, cls:'t-action' }; C.clearAt = now() + 3500; buzz(PAT.action); say('action', pkt.text); }
-    else if (pkt.tier === 'urgent'){ C.urgent = true; C.lastBuzz = now(); C.view = { word:pkt.text, ico:w.ico, cls:'t-urgent' }; C.clearAt = 0; buzz(PAT.urgent); say('urgent', pkt.text); }
-    renderChild();
-  }
-  function renderChild(){
-    var v = C.view, html, cls = '';
-    if (!v){
-      html = '<div class="inner idle">' + svg(cMode === 'HOME' ? 'home' : 'outdoor') + '<span class="s">' + cMode + '</span></div>';
-    } else if (v.mode){
-      cls = v.cls; html = '<div class="inner">' + svg(cMode === 'HOME' ? 'home' : 'outdoor') + '<span class="w" style="font-size:1em">' + cMode + '</span></div>';
-    } else {
-      cls = v.cls; html = '<div class="inner">' + svg(v.ico) + '<span class="w">' + v.word + '</span></div>';
-    }
-    cScreen.className = 'screen ' + cls;
-    cScreen.innerHTML = html;
-  }
-  function showView(word, ico, cls, ms){ C.view = { word:word, ico:ico, cls:cls }; C.clearAt = now() + ms; renderChild(); }
-  function tickChild(t){
-    if (C.isDown){
-      if (C.hold0 === 0) C.hold0 = t;
-      C.relAt = 0; C.btnDown = true; cBtn.classList.add('down');
-      var held = t - C.hold0;
-      if (held >= K.STOP && !C.sosArmed){
-        C.sosArmed = true; C.urgent = false;
-        toParent({ tier:'sos' }); flash('csos');
-        showView('SOS', 'sos', 't-sos', 2200);
-        buzz(PAT.action);
-      } else if (!C.sosArmed){
-        cArc.style.strokeDashoffset = String(ARC * (1 - Math.min(1, held / K.STOP)));
-      }
-    } else {
-      if (C.btnDown){ C.relAt = t; C.btnDown = false; cBtn.classList.remove('down'); }
-      if (C.relAt !== 0 && (t - C.relAt) > K.GRACE){
-        var total = C.relAt - C.hold0;
-        if (!C.sosArmed && total > K.DEB && total < K.STOP && C.urgent){
-          C.urgent = false;
-          toParent({ tier:'ack' }); flash('ctap');
-          showView('GOT IT', 'check', 't-ok', 1500);
-        }
-        C.hold0 = 0; C.sosArmed = false; C.relAt = 0;
-        cArc.style.strokeDashoffset = String(ARC);
-      }
-    }
-    if (C.urgent && (t - C.lastBuzz) > K.REPEAT){ C.lastBuzz = t; buzz(PAT.urgent); }
-    if (!C.urgent && C.clearAt !== 0 && t > C.clearAt && !C.btnDown){ C.clearAt = 0; C.view = null; renderChild(); }
-  }
-  function loop(){ var t = now(); tickParent(t); tickChild(t); requestAnimationFrame(loop); }
-
-  /* ============ inputs ============ */
-  function touchedOnce(){ if (!touched){ touched = true; pBtn.removeAttribute('data-hint'); } }
-  function bindHold(btn, setDown){
-    btn.addEventListener('pointerdown', function(e){ try{ btn.setPointerCapture(e.pointerId); }catch(_){} setDown(true); touchedOnce(); e.preventDefault(); });
-    btn.addEventListener('pointerup', function(){ setDown(false); });
-    btn.addEventListener('pointercancel', function(){ setDown(false); });
-    btn.addEventListener('contextmenu', function(e){ e.preventDefault(); });
-    btn.addEventListener('keydown', function(e){ if ((e.key === ' ' || e.key === 'Enter') && !e.repeat){ setDown(true); touchedOnce(); e.preventDefault(); } });
-    btn.addEventListener('keyup', function(e){ if (e.key === ' ' || e.key === 'Enter'){ setDown(false); e.preventDefault(); } });
-    btn.addEventListener('blur', function(){ setDown(false); });
-  }
-  bindHold(pBtn, function(v){ P.isDown = v; });
-  bindHold(cBtn, function(v){ C.isDown = v; });
-
-  /* ============ scripted gestures ============ */
-  var busy = false;
-  function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
-  function press(who, ms){ var set = who === 'p' ? function(v){ P.isDown = v; } : function(v){ C.isDown = v; }; set(true); return wait(ms).then(function(){ set(false); }); }
-  var PLAY = {
-    tap:function(){ return press('p', 90); },
-    hold:function(){ return press('p', 650); },
-    long:function(){ return press('p', 1400); },
-    double:function(){ return press('p', 90).then(function(){ return wait(140); }).then(function(){ return press('p', 90); }); },
-    ctap:function(){
-      var pre = C.urgent ? Promise.resolve() : press('p', 1400).then(function(){ return wait(1000); });
-      return pre.then(function(){ return press('c', 130); });
-    },
-    csos:function(){ return press('c', 1400); }
-  };
-  document.querySelectorAll('.play').forEach(function(b){
-    b.addEventListener('click', function(){
-      if (busy) return; busy = true; touchedOnce();
-      var key = b.getAttribute('data-play');
-      document.querySelectorAll('.play').forEach(function(x){ x.disabled = true; });
-      var st = $('try').getBoundingClientRect();
-      if (st.top < 90 || st.bottom > window.innerHeight) $('try').scrollIntoView({ block:'center', behavior:'smooth' });
-      PLAY[key]().then(function(){ return wait(250); }).then(function(){ busy = false; document.querySelectorAll('.play').forEach(function(x){ x.disabled = false; }); });
-    });
-  });
-  $('reset').addEventListener('click', function(){
-    pMode = 'HOME'; cMode = 'HOME';
-    P.sos = false; P.awaiting = false; P.solidUntil = 0; P.waiting = false;
-    C.urgent = false; C.view = null; C.clearAt = 0; C.sosArmed = false; C.hold0 = 0; C.relAt = 0;
-    buzz([]); lines = []; renderChild(); renderLive();
-  });
-
-  /* ============ colour swatches ============ */
-  var COLS = [
-    {n:'Midnight', h:'#2A2E40'}, {n:'Sand', h:'#E6D5B8'}, {n:'Lavender', h:'#A99BFF'},
-    {n:'Mint', h:'#9FE0BC'}, {n:'Sky', h:'#86B6E2'}
-  ];
-  var sw = $('swatches');
-  COLS.forEach(function(c, i){
-    var b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', c.h);
-    b.setAttribute('aria-label', c.n); b.setAttribute('aria-pressed', String(i === 2));
-    b.addEventListener('click', function(){
-      $('cBand').style.setProperty('--band', c.h); document.querySelector('.stage').style.setProperty('--glow', c.h === '#2A2E40' ? '#5B6BFF' : c.h);
-      sw.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', 'false'); });
-      b.setAttribute('aria-pressed', 'true');
-    });
-    sw.appendChild(b);
-  });
-
-  /* ============ calm motion ============ */
-  var calmBtn = $('calm');
-  function setCalm(on){
-    document.documentElement.setAttribute('data-calm', on ? '1' : '0');
-    calmBtn.setAttribute('aria-pressed', String(on));
-    try{ localStorage.setItem('linki-calm', on ? '1' : '0'); }catch(e){}
-  }
-  calmBtn.addEventListener('click', function(){ setCalm(calmBtn.getAttribute('aria-pressed') !== 'true'); });
-  var calmSaved = null; try{ calmSaved = localStorage.getItem('linki-calm'); }catch(e){}
-  setCalm(calmSaved === null ? (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) : calmSaved === '1');
-
-  /* ============ form ============ */
-  $('joinForm').addEventListener('submit', function(e){
-    e.preventDefault();
-    var st = $('formStatus'), M = FORM_MSG[lang];
-    var name = $('fName').value.trim(), mail = $('fEmail').value.trim();
-    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail) || !$('fOk').checked){ st.textContent = M.bad; return; }
-    if (!GFORM.action){ st.textContent = M.off; return; }
-    var label = function(id){ var el = $(id); return el.value === 'na' ? 'Not applicable' : (EN_OPT[id + ':' + el.value] || el.value); };
-    var org = $('fOrg').value.trim();
-    var vals = {
-      name: name,
-      email: mail,
-      address: $('fCity').value.trim() || 'Not given',
-      phone: $('fPhone').value.trim() || 'Not given',
-      comments: ['Role: ' + label('fRole'), 'Child age: ' + label('fAge'), 'Child communicates: ' + label('fComm'),
-                 'School or association: ' + (org || 'None'), 'Page language: ' + lang].join(' | ')
-    };
-    var body = new URLSearchParams();
-    Object.keys(GFORM.fields).forEach(function(k){ body.append(GFORM.fields[k], vals[k]); });
-    var btn = $('joinForm').querySelector('button[type=submit]'); btn.disabled = true;
-    st.textContent = M.sending;
-    // Google Forms does not allow reading its reply from another site, so a sent request counts as success.
-    fetch(GFORM.action, { method:'POST', mode:'no-cors', body: body })
-      .then(function(){ st.textContent = M.ok; $('joinForm').reset(); })
-      .catch(function(){ st.textContent = M.err; })
-      .then(function(){ btn.disabled = false; });
-  });
-
-  document.querySelectorAll('.seg button').forEach(function(b){ b.addEventListener('click', function(){ applyLang(b.getAttribute('data-lang')); }); });
-
-  /* ============ start ============ */
-  var saved = 'en'; try{ saved = localStorage.getItem('linki-lang') || 'en'; }catch(e){}
-  applyLang('en');
-  renderChild();
-  requestAnimationFrame(loop);
-})();
+/* ---------- form ---------- */
+const LABEL={parent:['Parent or carer','Apply for the pilot'],school:['School or association','Send your enquiry'],deaf:['Deaf or hard-of-hearing adult','Offer to advise'],news:['Keep me posted','Keep me posted']};
+const role=()=>document.querySelector('[name=role]:checked').value;
+const sync=()=>{const r=role();all('[data-for]').forEach(d=>d.hidden=!d.dataset.for.split(' ').includes(r));$('send').textContent=LABEL[r][1];$('st').textContent=''};
+all('[name=role]').forEach(r=>r.addEventListener('change',sync));
+all('[data-role]').forEach(a=>a.addEventListener('click',()=>{$('r-'+a.dataset.role).checked=true;sync()}));sync();
+$('form').addEventListener('submit',async e=>{e.preventDefault();const st=$('st'),r=role(),v=i=>$(i).value.trim(),bad=(m,i)=>{st.className='bad';st.textContent=m;$(i).focus()};
+  if(!v('fName'))return bad('Please add your name.','fName');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('fEmail')))return bad('Please check your email address.','fEmail');if(r==='school'&&!v('fOrg'))return bad('Please add the name of your school or association.','fOrg');if(!$('fOk').checked)return bad('Please tick the box so we can contact you.','fOk');
+  /* the form has five columns, so phone and child details share the last one with the school name */
+  const n=r==='news',c=[r==='school'?v('fOrg'):'None'];if(!n&&v('fPhone'))c.push('Phone: '+v('fPhone'));if(r==='parent')c.push('Child age: '+v('fAge'),'Child communicates: '+v('fComm'));
+  const b=new URLSearchParams({[GFORM.role]:LABEL[r][0],[GFORM.name]:v('fName'),[GFORM.email]:v('fEmail'),[GFORM.city]:!n&&v('fCity')||'Not given',[GFORM.org]:c.join(' | ')});
+  $('send').disabled=true;st.className='';st.textContent='Sending.';
+  try{await fetch(GFORM.action,{method:'POST',mode:'no-cors',body:b});$('form').reset();sync();st.textContent='Thank you. It is on its way to us, and we will reply by email.'}
+  catch(_){st.className='bad';st.textContent='That did not send. Check your connection and try again. Your answers are still here.'}
+  $('send').disabled=false});
+}
 </script>
-
 </body>
 </html>
